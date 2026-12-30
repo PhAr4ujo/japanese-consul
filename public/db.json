@@ -1,0 +1,1253 @@
+{
+  "meta": {
+    "source": "https://www.sp.br.emb-japan.go.jp/itprtop_pt/index.html",
+    "capturedAt": "2026-12-30",
+    "notice": "Dados copiados do site oficial para um estudo de design. Podem estar desatualizados."
+  },
+  "office": {
+    "name": "Consulado Geral do Japão em São Paulo",
+    "nameJa": "在サンパウロ日本国総領事館",
+    "address": [
+      "Avenida Paulista, 2300, 22º andar",
+      "Bela Vista, São Paulo, SP",
+      "CEP 01310-200"
+    ],
+    "transit": [
+      "1 minuto a pé do metrô Consolação (linha verde)",
+      "2 minutos a pé do metrô Paulista (linha amarela)"
+    ],
+    "parking": "O consulado não tem estacionamento. Há um pago no subsolo do prédio.",
+    "phone": "(11) 3254-0100",
+    "phoneHref": "tel:+551132540100",
+    "phoneHours": "9:00 às 12:00 e 13:30 às 17:30. Emergências: 24 horas.",
+    "email": "consuladojapao-sp@sp.mofa.go.jp",
+    "jurisdiction": "Estados de São Paulo, Mato Grosso e Mato Grosso do Sul, e região do Triângulo Mineiro.",
+    "mapHref": "https://www.google.com/maps/search/Avenida+Paulista+2300+Sao+Paulo",
+    "mapPdf": "https://www.sp.br.emb-japan.go.jp/files/100868530.pdf",
+    "entryPdf": "https://www.sp.br.emb-japan.go.jp/files/101081971.pdf",
+    "bookingHref": "https://cgjsp-br.rsvsys.jp/",
+    "japaneseSite": "https://www.sp.br.emb-japan.go.jp/itprtop_ja/index.html"
+  },
+  "counters": [
+    {
+      "id": "passaporte",
+      "name": "Passaporte japonês",
+      "booking": true,
+      "slots": [
+        {
+          "from": "09:00",
+          "to": "12:00"
+        },
+        {
+          "from": "14:00",
+          "to": "17:00"
+        }
+      ],
+      "bookingNote": "com hora marcada",
+      "info": "Solicitação e retirada só com hora marcada.",
+      "book": {
+        "label": "Agendar no sistema oficial",
+        "href": "https://cgjsp-br.rsvsys.jp/"
+      }
+    },
+    {
+      "id": "registro",
+      "name": "Registro e certidão",
+      "booking": true,
+      "slots": [
+        {
+          "from": "09:00",
+          "to": "12:00"
+        },
+        {
+          "from": "13:30",
+          "to": "16:00"
+        }
+      ],
+      "bookingNote": "com hora marcada",
+      "info": "Marque por telefone, (11) 3254-0100, ou por e-mail.",
+      "book": {
+        "label": "Agendar por e-mail",
+        "href": "mailto:cgjcertidao3@sp.mofa.go.jp"
+      }
+    },
+    {
+      "id": "visto",
+      "name": "Visto",
+      "booking": true,
+      "slots": [
+        {
+          "from": "09:00",
+          "to": "12:00",
+          "note": "solicitação (seg, qua, sex)",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "from": "14:00",
+          "to": "16:00",
+          "note": "retirada"
+        }
+      ],
+      "bookingNote": "solicitação com hora marcada",
+      "info": "Solicitação só com hora marcada. Retirada sem agendamento.",
+      "book": {
+        "label": "Agendar no sistema oficial",
+        "href": "https://cgjsp-br.rsvsys.jp/"
+      }
+    },
+    {
+      "id": "cultural",
+      "name": "Cultural",
+      "booking": false,
+      "slots": [
+        {
+          "from": "09:00",
+          "to": "12:00"
+        },
+        {
+          "from": "13:30",
+          "to": "17:00"
+        }
+      ],
+      "info": "De segunda a sexta, exceto feriados."
+    },
+    {
+      "id": "assistencia",
+      "name": "Eleição e assistência a japoneses",
+      "booking": false,
+      "slots": [
+        {
+          "from": "09:00",
+          "to": "12:00"
+        },
+        {
+          "from": "13:30",
+          "to": "17:00"
+        }
+      ],
+      "info": "De segunda a sexta, exceto feriados."
+    }
+  ],
+  "holidays": [
+    {
+      "date": "2026-12-24",
+      "name": "Véspera de Natal"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Natal"
+    },
+    {
+      "date": "2026-12-29",
+      "name": "Fim de ano"
+    },
+    {
+      "date": "2026-12-30",
+      "name": "Fim de ano"
+    },
+    {
+      "date": "2026-12-31",
+      "name": "Fim de ano"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "Ano Novo"
+    },
+    {
+      "date": "2027-01-11",
+      "name": "Dia da Maioridade (Japão)"
+    },
+    {
+      "date": "2027-01-25",
+      "name": "Aniversário de São Paulo"
+    },
+    {
+      "date": "2027-02-08",
+      "name": "Carnaval"
+    },
+    {
+      "date": "2027-02-09",
+      "name": "Carnaval"
+    },
+    {
+      "date": "2027-02-10",
+      "name": "Quarta-feira de Cinzas"
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Sexta-feira Santa"
+    },
+    {
+      "date": "2027-04-21",
+      "name": "Tiradentes"
+    },
+    {
+      "date": "2027-05-27",
+      "name": "Corpus Christi"
+    },
+    {
+      "date": "2027-07-09",
+      "name": "Revolução Constitucionalista"
+    },
+    {
+      "date": "2027-09-07",
+      "name": "Independência do Brasil"
+    },
+    {
+      "date": "2027-09-20",
+      "name": "Dia do Respeito aos Idosos (Japão)"
+    },
+    {
+      "date": "2027-10-12",
+      "name": "Nossa Senhora Aparecida"
+    },
+    {
+      "date": "2027-11-02",
+      "name": "Finados"
+    },
+    {
+      "date": "2027-11-15",
+      "name": "Proclamação da República"
+    },
+    {
+      "date": "2027-12-24",
+      "name": "Véspera de Natal"
+    },
+    {
+      "date": "2027-12-29",
+      "name": "Fim de ano"
+    },
+    {
+      "date": "2027-12-30",
+      "name": "Fim de ano"
+    },
+    {
+      "date": "2027-12-31",
+      "name": "Fim de ano"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "golpe",
+      "level": "urgent",
+      "title": "Golpe por telefone em nome da Embaixada",
+      "body": "Criminosos ligam dizendo ser funcionários da Embaixada do Japão e pedem transferência bancária. Não transfira dinheiro e desligue.",
+      "href": "https://www.sp.br.emb-japan.go.jp/itprtop_pt/index.html"
+    },
+    {
+      "id": "mudanca",
+      "level": "info",
+      "title": "O consulado está em novo endereço",
+      "body": "Desde 1º de julho de 2025, o atendimento é na Avenida Paulista, 2300, 22º andar.",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/consulado.html"
+    },
+    {
+      "id": "agendamento",
+      "level": "info",
+      "title": "Passaporte, registro e pedido de visto só com hora marcada",
+      "body": "A retirada de visto dispensa agendamento. Chegue até 30 minutos antes do fim do expediente.",
+      "href": "/#visita"
+    }
+  ],
+  "services": [
+    {
+      "id": "viajar",
+      "kanji": "旅",
+      "reading": "tabi",
+      "title": "Viajar ao Japão",
+      "summary": "Visto, alfândega e preparação da viagem.",
+      "counter": "visto",
+      "email": "cgjvisto@sp.mofa.go.jp",
+      "color": "ai",
+      "keywords": "visto turismo evisa viagem trabalho animal cachorro gato seguro dekassegui",
+      "links": [
+        {
+          "title": "Visto",
+          "href": "/visto"
+        },
+        {
+          "title": "Visto online (eVisa)",
+          "href": "/visto#evisa"
+        },
+        {
+          "title": "Visit Japan Web",
+          "href": "https://vjw-lp.digital.go.jp/en/"
+        },
+        {
+          "title": "Informações alfandegárias",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/alfandega.html"
+        },
+        {
+          "title": "Seguro viagem",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/seguro_viagem.html"
+        },
+        {
+          "title": "Animais de estimação",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/pet.html"
+        },
+        {
+          "title": "Guia de vida e trabalho no Japão",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/guia_estrangeiros.html"
+        },
+        {
+          "title": "Guia escolar no Japão",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/guia_escolar.html"
+        },
+        {
+          "title": "CIATE, apoio ao dekassegui",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/ciate.html"
+        }
+      ],
+      "guide": {
+        "href": "/visto",
+        "label": "Abrir o guia de visto"
+      }
+    },
+    {
+      "id": "passaporte",
+      "kanji": "証",
+      "reading": "sho",
+      "title": "Passaporte japonês",
+      "summary": "Emissão para cidadãos japoneses e taxas.",
+      "counter": "passaporte",
+      "email": "cgjpassaporte1@sp.mofa.go.jp",
+      "color": "bero",
+      "keywords": "passaporte renovar emitir taxa preço cidadão nacionalidade",
+      "links": [
+        {
+          "title": "Emissão de passaporte",
+          "href": "/passaporte"
+        },
+        {
+          "title": "Taxas dos serviços consulares",
+          "href": "https://www.sp.br.emb-japan.go.jp/files/101000216.pdf"
+        }
+      ],
+      "guide": {
+        "href": "/passaporte",
+        "label": "Montar minha lista de documentos"
+      }
+    },
+    {
+      "id": "familia",
+      "kanji": "家",
+      "reading": "ie",
+      "title": "Registros de família",
+      "summary": "Nascimento, casamento, óbito e certidões.",
+      "counter": "registro",
+      "email": "cgjcertidao3@sp.mofa.go.jp",
+      "color": "matsu",
+      "keywords": "koseki certidão nascimento casamento óbito divórcio residência endereço nacionalidade",
+      "links": [
+        {
+          "title": "Registro de nascimento",
+          "href": "/registros#nascimento"
+        },
+        {
+          "title": "Registro de casamento",
+          "href": "/registros#casamento"
+        },
+        {
+          "title": "Registro de óbito",
+          "href": "/registros#obito"
+        },
+        {
+          "title": "Outros registros",
+          "href": "/registros#residencia"
+        },
+        {
+          "title": "Suporte às vítimas da bomba atômica",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/genbaku.html"
+        },
+        {
+          "title": "Taxas dos serviços consulares",
+          "href": "https://www.sp.br.emb-japan.go.jp/files/101000216.pdf"
+        }
+      ],
+      "guide": {
+        "href": "/registros",
+        "label": "Calcular prazo e documentos"
+      }
+    },
+    {
+      "id": "estudar",
+      "kanji": "学",
+      "reading": "manabu",
+      "title": "Estudar e ensinar",
+      "summary": "Bolsas MEXT, JET Programme e língua japonesa.",
+      "counter": "cultural",
+      "email": "cgjcultural1@sp.mofa.go.jp",
+      "color": "ipe",
+      "keywords": "bolsa estudo mext jet professor universidade aprender japonês língua curso",
+      "links": [
+        {
+          "title": "Bolsas MEXT",
+          "href": "/bolsas"
+        },
+        {
+          "title": "Outras bolsas",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa2.html"
+        },
+        {
+          "title": "JET Programme",
+          "href": "/bolsas#jet"
+        },
+        {
+          "title": "Aprenda japonês",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/lingua.html"
+        },
+        {
+          "title": "Study in Japan",
+          "href": "https://www.studyinjapan.go.jp/en/"
+        }
+      ],
+      "guide": {
+        "href": "/bolsas",
+        "label": "Ver calendário e requisitos"
+      }
+    },
+    {
+      "id": "cultura",
+      "kanji": "縁",
+      "reading": "en",
+      "title": "Cultura e comunidade",
+      "summary": "Materiais para eventos, apoio a projetos e história nipo-brasileira.",
+      "counter": "cultural",
+      "email": "cgjcultural4@sp.mofa.go.jp",
+      "color": "sakura",
+      "keywords": "empréstimo kimono evento escola oda apc projeto comunidade nikkei imigração cultura gastronomia",
+      "links": [
+        {
+          "title": "Empréstimo de materiais para eventos",
+          "href": "/cultura#emprestimo"
+        },
+        {
+          "title": "Apoio a projetos comunitários (APC)",
+          "href": "/cultura#apc"
+        },
+        {
+          "title": "Assistência oficial ao desenvolvimento (ODA)",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/oda.html"
+        },
+        {
+          "title": "Comunidade nipo-brasileira",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/nipobrasileiro.html"
+        },
+        {
+          "title": "Cultura japonesa",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/cultura.html"
+        },
+        {
+          "title": "Gastronomia",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/gastronomia.html"
+        },
+        {
+          "title": "Japan House São Paulo",
+          "href": "https://www.japanhousesp.com.br/"
+        }
+      ],
+      "guide": {
+        "href": "/cultura",
+        "label": "Pedir materiais e apoio"
+      }
+    }
+  ],
+  "scholarships": [
+    {
+      "title": "Língua e cultura para descendentes",
+      "audience": "descendente",
+      "detail": "Para descendentes de japoneses.",
+      "href": "/bolsas#nikkei",
+      "id": "nikkei",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_lingua_cultura_descendentes_info.html"
+    },
+    {
+      "title": "Língua e cultura japonesa",
+      "audience": "universitario",
+      "detail": "Para universitários do curso de Letras/Japonês.",
+      "href": "/bolsas#letras",
+      "id": "letras",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_lingua_cultura_info.html"
+    },
+    {
+      "title": "Treinamento para professores",
+      "audience": "professor",
+      "detail": "Para quem leciona no ensino fundamental ou médio.",
+      "href": "/bolsas#professores",
+      "id": "professores",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_treinamento_professores_info.html"
+    },
+    {
+      "title": "Pesquisa",
+      "audience": "graduado",
+      "detail": "Pós-graduação em universidades japonesas.",
+      "href": "/bolsas#pesquisa",
+      "id": "pesquisa",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_pos_info.html"
+    },
+    {
+      "title": "Graduação",
+      "audience": "medio",
+      "detail": "Curso universitário completo no Japão.",
+      "href": "/bolsas#graduacao",
+      "id": "graduacao",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_grad_info.html"
+    },
+    {
+      "title": "Escola técnica superior",
+      "audience": "medio",
+      "detail": "Formação técnica em um kosen.",
+      "href": "/bolsas#tecnica",
+      "id": "tecnica",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_etecnica_info.html"
+    },
+    {
+      "title": "Curso profissionalizante",
+      "audience": "medio",
+      "detail": "Formação prática em uma senmon gakko.",
+      "href": "/bolsas#profissionalizante",
+      "id": "profissionalizante",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_profissionalizante_info.html"
+    }
+  ],
+  "audiences": [
+    {
+      "id": "todos",
+      "label": "Todas"
+    },
+    {
+      "id": "medio",
+      "label": "Ensino médio"
+    },
+    {
+      "id": "universitario",
+      "label": "Universitários de Letras"
+    },
+    {
+      "id": "graduado",
+      "label": "Graduados"
+    },
+    {
+      "id": "professor",
+      "label": "Professores"
+    },
+    {
+      "id": "descendente",
+      "label": "Descendentes"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-12-01",
+      "title": "Visita da Cônsul-Geral Suzuki à província de Shizuoka",
+      "place": "Hamamatsu e Shizuoka",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101134157.jpg",
+      "ratio": 1.5,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_12_01_cg_visita_provincia_shizuoka.html"
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Visita da Cônsul-Geral Suzuki a Botucatu",
+      "place": "Botucatu",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101131782.jpg",
+      "ratio": 1.333,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_11_cg_visita_botucatu.html"
+    },
+    {
+      "date": "2026-11-08",
+      "title": "Associação Okinawa de Vila Carrão completa 70 anos",
+      "place": "São Paulo",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101118669.jpg",
+      "ratio": 1.333,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_8_cg_70_anos_associacao_okinawa_vcarrao.html"
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Visita da Cônsul-Geral Suzuki a Dourados",
+      "place": "Dourados",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101116787.jpeg",
+      "ratio": 1.333,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_5_cg_dourados.html"
+    },
+    {
+      "date": "2026-11-02",
+      "title": "Visita à cidade de Registro no Tooro Nagashi",
+      "place": "Registro",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101119622.jpeg",
+      "ratio": 1.776,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_2_cg_visita_registro_72_tooronagashi.html"
+    },
+    {
+      "date": "2026-10-18",
+      "title": "Kumano Kodo apresentado na Japan House São Paulo",
+      "place": "São Paulo",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101104764.jpg",
+      "ratio": 1.333,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_10_18_cg_kumanokodo_jhsp.html"
+    },
+    {
+      "date": "2026-10-17",
+      "title": "Negócios de cocriação e aniversário do Ibaraki Kenjinkai",
+      "place": "São Paulo",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101108619.jpg",
+      "ratio": 1.333,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_10_17_cg_evento_ibaraki.html"
+    }
+  ],
+  "bulletins": [
+    {
+      "date": "2026-12-23",
+      "title": "Feriado do consulado em janeiro de 2027",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_23_12_feriado_janeiro.html"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Evento de produtos regionais “Discover Japan Flavors”",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_30_cga_discover_japan_flavors.html"
+    },
+    {
+      "date": "2026-11-25",
+      "title": "Inscrições abertas: Coordenador de Relações Internacionais do JET Programme 2027",
+      "href": "/bolsas#jet"
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Atendimento consular itinerante em Tupã e Bastos",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/ptnot_11_18_shucchou_service_tupa_bastos.html"
+    },
+    {
+      "date": "2026-11-03",
+      "title": "Condecorados com a Comenda do Outono do 8º ano da Era Reiwa",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_3_reiwa_8_divulgacao_condecorado_sp_comenda.html"
+    }
+  ],
+  "footer": {
+    "links": [
+      {
+        "title": "Cônsul-Geral",
+        "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/consul.html"
+      },
+      {
+        "title": "Relações bilaterais",
+        "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bilaterais.html"
+      },
+      {
+        "title": "Ministério dos Negócios Estrangeiros",
+        "href": "https://www.mofa.go.jp/"
+      },
+      {
+        "title": "JETRO",
+        "href": "https://www.jetro.go.jp/en/hrportal/"
+      },
+      {
+        "title": "JNTO, turismo no Japão",
+        "href": "https://www.japan.travel/pt/br/"
+      },
+      {
+        "title": "Fundação Japão",
+        "href": "https://www.jpf.go.jp/e/index.html"
+      }
+    ],
+    "social": [
+      {
+        "title": "Facebook",
+        "href": "https://www.facebook.com/JapanConsSaoPaulo/"
+      },
+      {
+        "title": "Instagram",
+        "href": "https://www.instagram.com/consuladogeraljapao_sp/"
+      },
+      {
+        "title": "LinkedIn",
+        "href": "https://www.linkedin.com/company/consulado-geral-do-japao-em-sao-paulo/"
+      },
+      {
+        "title": "X",
+        "href": "https://twitter.com/ConsGeralJPN_SP"
+      },
+      {
+        "title": "YouTube",
+        "href": "https://www.youtube.com/channel/UCbCfrf-scgEglm6aSVU33Cg"
+      }
+    ]
+  },
+  "visa": {
+    "short": [
+      {
+        "title": "Turismo ou visita a amigos",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100413419.pdf"
+      },
+      {
+        "title": "Visita a parentes",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100413420.pdf"
+      },
+      {
+        "title": "Negócios",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100413421.pdf"
+      },
+      {
+        "title": "Congressos, eventos e torneios amadores",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100413422.pdf"
+      }
+    ],
+    "work": [
+      {
+        "title": "Profissionais: professor, artista, engenheiro, pesquisador e outros",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000377883.pdf"
+      },
+      {
+        "title": "Trabalhador com habilidade específica, tokutei gino (exige certificado de elegibilidade)",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000520420.pdf"
+      }
+    ],
+    "study": [
+      {
+        "title": "Estudo, treinamento, atividades culturais e dependentes",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000377877.pdf"
+      }
+    ],
+    "holiday": [
+      {
+        "title": "Férias-trabalho (working holiday)",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101118483.pdf"
+      },
+      {
+        "title": "Modelo de currículo",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101117502.pdf"
+      },
+      {
+        "title": "Plano da estadia de um ano",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101117494.pdf"
+      },
+      {
+        "title": "Termo de compromisso",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101117495.pdf"
+      },
+      {
+        "title": "Termo de consentimento (opcional)",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101117500.pdf"
+      },
+      {
+        "title": "Questionário",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101117501.pdf"
+      }
+    ],
+    "yonsei": [
+      {
+        "title": "Atividades determinadas para yonsei",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000377875.pdf"
+      }
+    ],
+    "family": [
+      {
+        "title": "Cônjuge de japonês",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000236336.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000236337.pdf"
+      },
+      {
+        "title": "Filho de japonês",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000236338.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000236339.pdf"
+      },
+      {
+        "title": "Cônjuge de filho de japonês",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000236340.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000236342.pdf"
+      },
+      {
+        "title": "Neto de japonês",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000236341.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000236344.pdf"
+      },
+      {
+        "title": "Cônjuge de neto de japonês",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000236347.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000236351.pdf"
+      },
+      {
+        "title": "Filho menor de residente no Japão",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000236349.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000236350.pdf"
+      },
+      {
+        "title": "Cônjuge de residente permanente",
+        "plain": null,
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000236352.pdf"
+      }
+    ],
+    "forms": [
+      {
+        "title": "Formulário de solicitação de visto",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100476876.pdf"
+      },
+      {
+        "title": "Cronograma de viagem",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000236965.pdf"
+      },
+      {
+        "title": "Carta da empresa",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000236962.pdf"
+      },
+      {
+        "title": "Carta de garantia (inglês)",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100116230.pdf"
+      },
+      {
+        "title": "Carta explicativa do convite (inglês)",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100116234.pdf"
+      }
+    ],
+    "fees": [
+      {
+        "name": "Uma entrada",
+        "value": "R$ 576"
+      },
+      {
+        "name": "Múltiplas entradas",
+        "value": "R$ 1.154"
+      },
+      {
+        "name": "Extensão da permissão de reentrada",
+        "value": "R$ 116"
+      }
+    ],
+    "feesNote": "Valores para pedidos feitos desde 1º de julho de 2026. Cidadãos indianos pagam R$ 32 pelo visto.",
+    "evisa": "https://www.evisa.mofa.go.jp/personal/login",
+    "exemptions": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html",
+    "nomad": "https://www.sp.br.emb-japan.go.jp/itpr_ja/ptnot_24_04_24_digital_nomade.html",
+    "source": "https://www.sp.br.emb-japan.go.jp/itpr_pt/visto.html",
+    "updated": "2026-12-28"
+  },
+  "passport": {
+    "form": "https://www.mofa.go.jp/mofaj/toko/passport/download/top.html",
+    "photo": "https://www.mofa.go.jp/mofaj/files/100171389.pdf",
+    "consent": "https://www.sp.br.emb-japan.go.jp/files/101075990.pdf",
+    "fees": "https://www.sp.br.emb-japan.go.jp/files/101000216.pdf",
+    "track": "https://www.epassport.ezairyu.mofa.go.jp/RP/",
+    "trackHelp": "https://www.sp.br.emb-japan.go.jp/files/101056422.pdf",
+    "source": "https://www.sp.br.emb-japan.go.jp/itpr_pt/solicitacao_passaporte.html",
+    "updated": "2026-07-01"
+  },
+  "records": {
+    "source": "https://www.sp.br.emb-japan.go.jp/itpr_pt/outros_registros.html",
+    "updated": "2024-04-01",
+    "events": [
+      {
+        "id": "nascimento",
+        "kanji": "生",
+        "name": "Nasceu um filho",
+        "todoke": "Shussho todoke",
+        "deadline": "birth",
+        "lead": "Comunique o nascimento e reserve a nacionalidade japonesa no mesmo formulário.",
+        "warning": "Depois de 3 meses, contados a partir do dia do nascimento, a criança perde a nacionalidade japonesa.",
+        "docs": [
+          "2 cópias autenticadas da certidão de nascimento",
+          "2 vias da tradução simples da certidão",
+          "2 vias do formulário de comunicação de nascimento"
+        ],
+        "notes": [
+          "Se o casamento dos pais ainda não foi comunicado, comunique-o antes ou junto.",
+          "Se os pais não eram casados e só o pai é japonês, fale com o setor antes do nascimento sobre o reconhecimento do bebê.",
+          "O nome pode ser escrito em hiragana, katakana ou kanji permitido. Letras do alfabeto não são aceitas."
+        ],
+        "links": []
+      },
+      {
+        "id": "casamento",
+        "kanji": "婚",
+        "name": "Casei",
+        "todoke": "Kon’in todoke",
+        "deadline": "3m",
+        "lead": "Comunique o casamento feito no cartório brasileiro para que ele conste no koseki.",
+        "docs": [
+          "2 cópias autenticadas da certidão de casamento",
+          "2 vias da tradução simples dos documentos brasileiros",
+          "2 vias do formulário de comunicação de casamento",
+          "Se um dos cônjuges é brasileiro: 2 cópias autenticadas da identidade dele"
+        ],
+        "notes": [
+          "Sem essa comunicação, não é possível registrar o nascimento de um filho.",
+          "Para adotar o sobrenome do cônjuge estrangeiro no koseki, o prazo é de 6 meses após o casamento. Depois disso, é preciso autorização do Tribunal de Família do Japão.",
+          "Se o cônjuge tem outra nacionalidade, consulte o setor de registro."
+        ],
+        "links": []
+      },
+      {
+        "id": "divorcio",
+        "kanji": "離",
+        "name": "Divorciei",
+        "todoke": "Rikon todoke",
+        "deadline": null,
+        "lead": "O caminho depende da nacionalidade do casal.",
+        "docs": [
+          "Divórcio feito no Brasil, dois japoneses: 3 cópias autenticadas da certidão de casamento com a averbação do divórcio",
+          "Um japonês e um brasileiro: cópia autenticada da certidão de casamento com a averbação do divórcio"
+        ],
+        "notes": [
+          "Dois japoneses também podem se divorciar por consenso diretamente no consulado (kyogi rikon).",
+          "Se um dos cônjuges é brasileiro, o divórcio precisa ser feito antes pela lei brasileira."
+        ],
+        "links": []
+      },
+      {
+        "id": "obito",
+        "kanji": "弔",
+        "name": "Alguém faleceu",
+        "todoke": "Shibo todoke",
+        "deadline": "3m",
+        "lead": "Um parente, mesmo sem nacionalidade japonesa, pode comunicar o falecimento.",
+        "docs": [
+          "2 cópias autenticadas da certidão de óbito",
+          "2 vias da tradução simples da certidão",
+          "2 vias do formulário de comunicação de óbito",
+          "Se quem declara é brasileiro: documento de identidade"
+        ],
+        "notes": [
+          "Se o casamento da pessoa falecida não foi comunicado, comunique os dois.",
+          "Sem o registro, o inventário e outros registros da família podem travar."
+        ],
+        "links": []
+      },
+      {
+        "id": "residencia",
+        "kanji": "住",
+        "name": "Moro no Brasil",
+        "todoke": "Zairyu todoke",
+        "deadline": null,
+        "lead": "Japoneses que vivem no exterior por mais de 3 meses devem comunicar a residência. É assim que o consulado encontra você em uma emergência.",
+        "docs": [
+          "Formulário de comunicação de permanência, ou cadastro no site ORRnet"
+        ],
+        "notes": [
+          "Pelo site ORRnet, no guichê, por e-mail, correio ou fax (11) 3254-0124."
+        ],
+        "links": [
+          {
+            "title": "Site ORRnet",
+            "href": "https://www.ezairyu.mofa.go.jp/"
+          },
+          {
+            "title": "Formulário zairyu todoke",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/000361151.pdf"
+          }
+        ]
+      },
+      {
+        "id": "mudanca",
+        "kanji": "越",
+        "name": "Mudei de endereço",
+        "todoke": "Tenkyo, kikoku e tenshutsu todoke",
+        "deadline": null,
+        "lead": "Avise se mudou de casa, voltou ao Japão ou foi para outro país.",
+        "docs": [
+          "O formulário do seu caso, na lista abaixo"
+        ],
+        "notes": [
+          "Pelo site ORRnet, no guichê, por e-mail, correio ou fax (11) 3254-0124.",
+          "O site só aceita a mudança de quem fez o primeiro cadastro por ele."
+        ],
+        "links": [
+          {
+            "title": "Site ORRnet",
+            "href": "https://www.ezairyu.mofa.go.jp/"
+          },
+          {
+            "title": "Mudança de endereço no Brasil",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/000361149.pdf"
+          },
+          {
+            "title": "Volta ao Japão",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/000361146.pdf"
+          },
+          {
+            "title": "Mudança para outro país",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/000361150.pdf"
+          }
+        ]
+      },
+      {
+        "id": "nacionalidade",
+        "kanji": "籍",
+        "name": "Naturalizei-me brasileiro",
+        "todoke": "Kokuseki soshitsu todoke",
+        "deadline": "3m",
+        "lead": "Quem adquire outra nacionalidade por vontade própria perde a japonesa e precisa comunicar.",
+        "warning": "Pedir passaporte japonês sem ter comunicado a perda pode gerar processo por falsa declaração.",
+        "docs": [
+          "Certificado de naturalização ou Diário Oficial"
+        ],
+        "notes": [
+          "Isso não vale para quem já nasceu com dupla nacionalidade.",
+          "Quem adquiriu dupla nacionalidade antes dos 18 anos deve escolher uma delas até os 20. A regra não vale para nascidos antes de 1º de janeiro de 1985."
+        ],
+        "links": []
+      }
+    ]
+  },
+  "grants": {
+    "source": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1.html",
+    "updated": "2026-05-28",
+    "common": [
+      "Morar em São Paulo, Mato Grosso, Mato Grosso do Sul ou no Triângulo Mineiro",
+      "Ter nacionalidade brasileira, sem dupla nacionalidade japonesa",
+      "Não ser militar da ativa",
+      "Ter saúde para estudar no Japão"
+    ],
+    "items": [
+      {
+        "id": "pesquisa",
+        "name": "Pesquisa",
+        "ja": "研究",
+        "window": {
+          "from": [
+            5,
+            4
+          ],
+          "to": [
+            5,
+            27
+          ],
+          "label": "4 a 27 de maio de 2026",
+          "forecast": false
+        },
+        "duration": "Até 2 anos",
+        "monthly": "¥ 143.000 a 145.000",
+        "needs": [
+          "Graduação completa",
+          "Até 34 anos no início da bolsa",
+          "Exames de japonês e inglês",
+          "Projeto ligado à sua área de formação"
+        ],
+        "note": "Permite tentar mestrado ou doutorado, se você passar no exame da universidade.",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_pos_info.html"
+      },
+      {
+        "id": "graduacao",
+        "name": "Graduação",
+        "ja": "学部",
+        "window": {
+          "from": [
+            6,
+            1
+          ],
+          "to": [
+            6,
+            26
+          ],
+          "label": "1 a 26 de junho de 2026",
+          "forecast": false
+        },
+        "duration": "5 anos",
+        "monthly": "¥ 117.000",
+        "needs": [
+          "Ensino médio completo ou a concluir",
+          "Nascidos após 2 de abril de 2002",
+          "Japonês ou inglês avançado",
+          "Nota zero em japonês desclassifica"
+        ],
+        "note": "O primeiro ano é de preparação, com língua japonesa.",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_grad_info.html"
+      },
+      {
+        "id": "tecnica",
+        "name": "Escola técnica superior",
+        "ja": "高専",
+        "window": {
+          "from": [
+            6,
+            1
+          ],
+          "to": [
+            6,
+            26
+          ],
+          "label": "1 a 26 de junho de 2026",
+          "forecast": false
+        },
+        "duration": "4 anos",
+        "monthly": "¥ 117.000",
+        "needs": [
+          "Ensino médio completo ou a concluir",
+          "Nascidos após 2 de abril de 2002",
+          "Exames de japonês, inglês, matemática e física, na maioria das áreas"
+        ],
+        "note": "Você entra no 3º ano do kosen após um ano de preparação.",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_etecnica_info.html"
+      },
+      {
+        "id": "profissionalizante",
+        "name": "Curso profissionalizante",
+        "ja": "専修",
+        "window": {
+          "from": [
+            6,
+            1
+          ],
+          "to": [
+            6,
+            26
+          ],
+          "label": "1 a 26 de junho de 2026",
+          "forecast": false
+        },
+        "duration": "3 anos",
+        "monthly": "¥ 117.000",
+        "needs": [
+          "Ensino médio completo ou a concluir",
+          "Nascidos após 2 de abril de 2002",
+          "Exames de japonês, inglês e matemática"
+        ],
+        "note": "Áreas como tecnologia, nutrição, educação, administração e moda.",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_profissionalizante_info.html"
+      },
+      {
+        "id": "professores",
+        "name": "Treinamento para professores",
+        "ja": "教員",
+        "window": {
+          "from": [
+            1,
+            12
+          ],
+          "to": [
+            2,
+            13
+          ],
+          "label": "Previsão: janeiro de 2027",
+          "forecast": true
+        },
+        "duration": "1 ano e 6 meses",
+        "monthly": "¥ 143.000",
+        "needs": [
+          "5 anos de experiência no ensino fundamental ou médio",
+          "Até 34 anos no início da bolsa",
+          "Estar em exercício",
+          "Fluência em japonês ou inglês"
+        ],
+        "note": "Requisitos da seleção de 2026. Confira o novo edital.",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_treinamento_professores_info.html"
+      },
+      {
+        "id": "letras",
+        "name": "Língua e cultura japonesa",
+        "ja": "日研",
+        "window": {
+          "from": [
+            1,
+            12
+          ],
+          "to": [
+            2,
+            13
+          ],
+          "label": "Previsão: janeiro de 2027",
+          "forecast": true
+        },
+        "duration": "1 ano",
+        "monthly": "¥ 117.000",
+        "needs": [
+          "Cursar Letras (Japonês), fora do primeiro e do último ano",
+          "18 a 29 anos",
+          "Japonês próximo ao nível N3"
+        ],
+        "note": "Requisitos da seleção de 2026; confira o novo edital. As aulas são em japonês e é obrigatório concluir o curso no Brasil.",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_lingua_cultura_info.html"
+      },
+      {
+        "id": "nikkei",
+        "name": "Língua e cultura para descendentes",
+        "ja": "日系",
+        "window": {
+          "from": [
+            1,
+            12
+          ],
+          "to": [
+            2,
+            13
+          ],
+          "label": "Previsão: janeiro de 2027",
+          "forecast": true
+        },
+        "duration": "1 ano",
+        "monthly": "¥ 117.000",
+        "needs": [
+          "Ser descendente de japoneses",
+          "Cursar qualquer graduação, fora do primeiro e do último ano",
+          "18 a 29 anos",
+          "Japonês próximo ao nível N4"
+        ],
+        "note": "Requisitos da seleção de 2026; confira o novo edital. As aulas são em japonês e é obrigatório concluir o curso no Brasil.",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_lingua_cultura_descendentes_info.html"
+      },
+      {
+        "id": "jet",
+        "name": "JET Programme",
+        "ja": "交流",
+        "window": {
+          "from": [
+            11,
+            25
+          ],
+          "to": [
+            12,
+            18
+          ],
+          "label": "25 de novembro a 18 de dezembro de 2026",
+          "forecast": false
+        },
+        "duration": "Renovado a cada ano",
+        "monthly": "",
+        "needs": [
+          "Vagas para brasileiros: coordenador de relações internacionais (CIR) e orientador esportivo (SEA)",
+          "As datas acima são da vaga de CIR"
+        ],
+        "note": "É um trabalho em governos locais do Japão, não uma bolsa de estudo.",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/jetprogramme.html"
+      }
+    ]
+  },
+  "culture": {
+    "source": "https://www.sp.br.emb-japan.go.jp/itpr_pt/material.html",
+    "updated": "2020-01-27",
+    "items": [
+      "Kits com panfletos e objetos",
+      "Quimono e happi",
+      "Maquetes (para professores)",
+      "Bandeira do Japão",
+      "DVDs e CDs"
+    ],
+    "rules": [
+      "O empréstimo é gratuito e dura uma semana.",
+      "Cada escola leva um material de cada tipo.",
+      "Não há reserva: depende do que estiver disponível no dia.",
+      "A pessoa citada na carta deve retirar e devolver pessoalmente.",
+      "Use os materiais só em local fechado.",
+      "Devolva os tecidos lavados e passados."
+    ],
+    "hours": "Segunda a sexta, das 9:00 às 11:00 e das 13:30 às 16:30",
+    "models": [
+      {
+        "title": "Modelo de carta para alunos",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100789488.pdf"
+      }
+    ],
+    "apc": {
+      "form": "https://www.sp.br.emb-japan.go.jp/files/100511059.docx",
+      "email": "cgjeconomia2@sp.mofa.go.jp",
+      "source": "https://www.sp.br.emb-japan.go.jp/itpr_pt/apc.html",
+      "limit": "10 milhões de ienes",
+      "areas": [
+        "Saúde: reformas, alas de internação e equipamentos",
+        "Educação básica: salas de aula, carteiras e transporte escolar",
+        "Bem-estar e meio ambiente: poços e reservatórios de água"
+      ],
+      "who": "ONGs, governos locais e entidades de saúde ou educação sem fins lucrativos.",
+      "not": "Salários, material de escritório e outros custos de operação não são cobertos."
+    }
+  }
+}

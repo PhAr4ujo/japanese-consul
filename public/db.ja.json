@@ -1,0 +1,1316 @@
+{
+  "meta": {
+    "source": "https://www.sp.br.emb-japan.go.jp/itprtop_ja/index.html",
+    "capturedAt": "2026-12-30",
+    "notice": "デザイン研究のため公式サイトから写した内容です。最新でない場合があります。"
+  },
+  "office": {
+    "name": "在サンパウロ日本国総領事館",
+    "nameJa": "Consulado Geral do Japão em São Paulo",
+    "address": [
+      "Avenida Paulista, 2300, 22º andar",
+      "Bela Vista, São Paulo, SP",
+      "CEP 01310-200"
+    ],
+    "transit": [
+      "地下鉄2号線 Consolação駅から徒歩約1分",
+      "地下鉄4号線 Paulista駅から徒歩約2分"
+    ],
+    "parking": "当館に駐車場はありません。ビル地下の有料駐車場をご利用ください。",
+    "phone": "(11) 3254-0100",
+    "phoneHref": "tel:+551132540100",
+    "phoneHours": "9:00〜12:00、13:30〜17:30（緊急時は24時間対応）",
+    "email": "consuladojapao-sp@sp.mofa.go.jp",
+    "jurisdiction": "管轄地域：サンパウロ州、マット・グロッソ州、マット・グロッソ・ド・スール州、三角ミナス地域",
+    "mapHref": "https://www.google.com/maps/search/Avenida+Paulista+2300+Sao+Paulo",
+    "mapPdf": "https://www.sp.br.emb-japan.go.jp/files/100868530.pdf",
+    "entryPdf": "https://www.sp.br.emb-japan.go.jp/files/101081971.pdf",
+    "bookingHref": "https://cgjsp-br.rsvsys.jp/",
+    "japaneseSite": "https://www.sp.br.emb-japan.go.jp/itprtop_ja/index.html"
+  },
+  "counters": [
+    {
+      "id": "passaporte",
+      "name": "旅券",
+      "booking": true,
+      "slots": [
+        {
+          "from": "09:00",
+          "to": "12:00"
+        },
+        {
+          "from": "14:00",
+          "to": "17:00"
+        }
+      ],
+      "bookingNote": "予約制",
+      "info": "申請も受け取りも予約制です。",
+      "book": {
+        "label": "公式サイトで予約する",
+        "href": "https://cgjsp-br.rsvsys.jp/"
+      }
+    },
+    {
+      "id": "registro",
+      "name": "戸籍・証明",
+      "booking": true,
+      "slots": [
+        {
+          "from": "09:00",
+          "to": "12:00"
+        },
+        {
+          "from": "13:30",
+          "to": "16:00"
+        }
+      ],
+      "bookingNote": "予約制",
+      "info": "電話 (11) 3254-0100 またはメールでご予約ください。",
+      "book": {
+        "label": "メールで予約する",
+        "href": "mailto:cgjcertidao3@sp.mofa.go.jp"
+      }
+    },
+    {
+      "id": "visto",
+      "name": "査証",
+      "booking": true,
+      "slots": [
+        {
+          "from": "09:00",
+          "to": "12:00",
+          "note": "申請（月・水・金）",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "from": "14:00",
+          "to": "16:00",
+          "note": "交付"
+        }
+      ],
+      "bookingNote": "申請は予約制",
+      "info": "申請は予約制、受け取りは予約不要です。",
+      "book": {
+        "label": "公式サイトで予約する",
+        "href": "https://cgjsp-br.rsvsys.jp/"
+      }
+    },
+    {
+      "id": "cultural",
+      "name": "広報文化",
+      "booking": false,
+      "slots": [
+        {
+          "from": "09:00",
+          "to": "12:00"
+        },
+        {
+          "from": "13:30",
+          "to": "17:00"
+        }
+      ],
+      "info": "月曜〜金曜（休館日を除く）"
+    },
+    {
+      "id": "assistencia",
+      "name": "在外選挙・教育・邦人保護",
+      "booking": false,
+      "slots": [
+        {
+          "from": "09:00",
+          "to": "12:00"
+        },
+        {
+          "from": "13:30",
+          "to": "17:00"
+        }
+      ],
+      "info": "月曜〜金曜（休館日を除く）"
+    }
+  ],
+  "holidays": [
+    {
+      "date": "2026-12-24",
+      "name": "クリスマス・イブ"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "クリスマス"
+    },
+    {
+      "date": "2026-12-29",
+      "name": "年末"
+    },
+    {
+      "date": "2026-12-30",
+      "name": "年末"
+    },
+    {
+      "date": "2026-12-31",
+      "name": "年末"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "元日"
+    },
+    {
+      "date": "2027-01-11",
+      "name": "成人の日（日本の祝日）"
+    },
+    {
+      "date": "2027-01-25",
+      "name": "サンパウロ市創立記念日"
+    },
+    {
+      "date": "2027-02-08",
+      "name": "カーニバル"
+    },
+    {
+      "date": "2027-02-09",
+      "name": "カーニバル"
+    },
+    {
+      "date": "2027-02-10",
+      "name": "灰の水曜日"
+    },
+    {
+      "date": "2027-03-26",
+      "name": "聖金曜日"
+    },
+    {
+      "date": "2027-04-21",
+      "name": "チラデンテスの日"
+    },
+    {
+      "date": "2027-05-27",
+      "name": "聖体祭"
+    },
+    {
+      "date": "2027-07-09",
+      "name": "護憲革命記念日"
+    },
+    {
+      "date": "2027-09-07",
+      "name": "ブラジル独立記念日"
+    },
+    {
+      "date": "2027-09-20",
+      "name": "敬老の日（日本の祝日）"
+    },
+    {
+      "date": "2027-10-12",
+      "name": "聖母アパレシーダの日"
+    },
+    {
+      "date": "2027-11-02",
+      "name": "死者の日"
+    },
+    {
+      "date": "2027-11-15",
+      "name": "共和制宣言記念日"
+    },
+    {
+      "date": "2027-12-24",
+      "name": "クリスマス・イブ"
+    },
+    {
+      "date": "2027-12-29",
+      "name": "年末"
+    },
+    {
+      "date": "2027-12-30",
+      "name": "年末"
+    },
+    {
+      "date": "2027-12-31",
+      "name": "年末"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "golpe",
+      "level": "urgent",
+      "title": "当館職員を名乗る不審な電話にご注意ください",
+      "body": "流ちょうな日本語で来館を急がせたり、個人情報を聞き出そうとしたりする電話が確認されています。答えずに電話を切ってください。",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/11_000001_00530.html"
+    },
+    {
+      "id": "manutencao",
+      "level": "info",
+      "title": "1月に旅券のオンライン申請が一時停止します",
+      "body": "1月8日（金）6:00〜10日（日）正午、15日（金）6:00〜17日（日）正午。8日と15日は窓口で電子戸籍パスも使えません。",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_12_09_ryoken_maintenance_00001.html"
+    },
+    {
+      "id": "agendamento",
+      "level": "info",
+      "title": "旅券、戸籍・証明、査証申請は予約制です",
+      "body": "査証の受け取りは予約不要です。窓口が閉まる30分前までにお越しください。",
+      "href": "/#visita"
+    }
+  ],
+  "services": [
+    {
+      "id": "passaporte",
+      "kanji": "証",
+      "reading": "sho",
+      "title": "旅券",
+      "summary": "申請、切替、受け取り、紛失の手続き。",
+      "counter": "passaporte",
+      "email": "cgjpassaporte1@sp.mofa.go.jp",
+      "color": "bero",
+      "keywords": "りょけん パスポート 更新 切替 紛失 盗難 手数料 予約",
+      "links": [
+        {
+          "title": "旅券の申請",
+          "href": "/passaporte"
+        },
+        {
+          "title": "オンライン申請",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_23_03_17_ryoken_online_shinsei.html"
+        },
+        {
+          "title": "申請書の記入見本",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/passaporte_mihon_jp.html"
+        },
+        {
+          "title": "未成年の申請",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/passaporte_miseinen_jp.html"
+        },
+        {
+          "title": "代理申請",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/passaporte_dairi_jp.html"
+        },
+        {
+          "title": "領事手数料",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jtaxa_servicos_consulares.html"
+        }
+      ],
+      "guide": {
+        "href": "/passaporte",
+        "label": "必要書類の一覧をつくる"
+      }
+    },
+    {
+      "id": "familia",
+      "kanji": "家",
+      "reading": "ie",
+      "title": "戸籍・届出・証明",
+      "summary": "出生、婚姻、死亡の届出と、在留届、証明。",
+      "counter": "registro",
+      "email": "cgjcertidao3@sp.mofa.go.jp",
+      "color": "matsu",
+      "keywords": "こせき とどけ しょうめい 戸籍謄本 国籍 在留証明 署名証明 住所 離婚 年金 マイナンバー 投票",
+      "links": [
+        {
+          "title": "出生届",
+          "href": "/registros#nascimento"
+        },
+        {
+          "title": "婚姻届",
+          "href": "/registros#casamento"
+        },
+        {
+          "title": "死亡届",
+          "href": "/registros#obito"
+        },
+        {
+          "title": "在留届・変更届",
+          "href": "/registros#residencia"
+        },
+        {
+          "title": "証明のオンライン申請",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_23_11_21_online_kessai.html"
+        },
+        {
+          "title": "マイナンバーカード",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/mynumbercard_jp.html"
+        },
+        {
+          "title": "在外選挙の登録・投票",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/eleicao_jp.html"
+        },
+        {
+          "title": "在外被爆者への医療助成",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/genbaku_jp.html"
+        }
+      ],
+      "guide": {
+        "href": "/registros",
+        "label": "期限と必要書類を調べる"
+      }
+    },
+    {
+      "id": "viajar",
+      "kanji": "旅",
+      "reading": "tabi",
+      "title": "日本への渡航",
+      "summary": "査証、税関、入国の準備。",
+      "counter": "visto",
+      "email": "cgjvisto@sp.mofa.go.jp",
+      "color": "ai",
+      "keywords": "さしょう ビザ 観光 入国 税関 犬 猫 保険 就労 訪問",
+      "links": [
+        {
+          "title": "査証",
+          "href": "/visto"
+        },
+        {
+          "title": "査証のオンライン申請（JAPAN eVISA）",
+          "href": "/visto#evisa"
+        },
+        {
+          "title": "Visit Japan Web",
+          "href": "https://vjw-lp.digital.go.jp/"
+        },
+        {
+          "title": "日本の税関手続き",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/alfandega_jp.html"
+        },
+        {
+          "title": "海外旅行保険",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/seguro_viagem_jp.html"
+        },
+        {
+          "title": "ペットの日本入国",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/pet_jp.html"
+        },
+        {
+          "title": "生活・就労ガイドブック",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/guia_estrangeiros_jp.html"
+        },
+        {
+          "title": "就学ガイドブック",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/guia_escolar_jp.html"
+        }
+      ],
+      "guide": {
+        "href": "/visto",
+        "label": "査証の案内を開く"
+      }
+    },
+    {
+      "id": "estudar",
+      "kanji": "学",
+      "reading": "manabu",
+      "title": "留学・教育",
+      "summary": "国費留学、JETプログラム、子女教育。",
+      "counter": "cultural",
+      "email": "cgjcultural1@sp.mofa.go.jp",
+      "color": "ipe",
+      "keywords": "りゅうがく 奨学金 文部科学省 学校 教科書 大学 教員",
+      "links": [
+        {
+          "title": "国費留学生制度",
+          "href": "/bolsas"
+        },
+        {
+          "title": "JETプログラム",
+          "href": "/bolsas#jet"
+        },
+        {
+          "title": "子女教育",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/escola_jp.html"
+        },
+        {
+          "title": "日本留学情報サイト",
+          "href": "https://www.studyinjapan.go.jp/ja/"
+        }
+      ],
+      "guide": {
+        "href": "/bolsas",
+        "label": "募集時期と条件を見る"
+      }
+    },
+    {
+      "id": "cultura",
+      "kanji": "縁",
+      "reading": "en",
+      "title": "文化と地域のくらし",
+      "summary": "教材の貸出し、草の根協力、安全情報。",
+      "counter": "cultural",
+      "email": "cgjcultural4@sp.mofa.go.jp",
+      "color": "sakura",
+      "keywords": "ぶんか 着物 行事 学校 日系 県人会 治安 安全 防犯 運転免許 サンパウロ",
+      "links": [
+        {
+          "title": "学校向け教材の貸出し",
+          "href": "/cultura#emprestimo"
+        },
+        {
+          "title": "草の根無償資金協力",
+          "href": "/cultura#apc"
+        },
+        {
+          "title": "サンパウロの治安状況",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/seguranca.html"
+        },
+        {
+          "title": "サンパウロ安全の手引き",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/SegSP_jp.html"
+        },
+        {
+          "title": "運転免許",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/cnh_jp.html"
+        },
+        {
+          "title": "サンパウロ案内",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/info_sp_jp.html"
+        },
+        {
+          "title": "日系主要団体",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/lista_jp.html"
+        },
+        {
+          "title": "ODA",
+          "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/oda_jp.html"
+        },
+        {
+          "title": "ジャパン・ハウス サンパウロ",
+          "href": "https://www.japanhousesp.com.br/ja/"
+        }
+      ],
+      "guide": {
+        "href": "/cultura",
+        "label": "貸出しと資金協力を見る"
+      }
+    }
+  ],
+  "scholarships": [
+    {
+      "title": "日本語・日本文化研修（日系人対象）",
+      "audience": "descendente",
+      "detail": "日系人の大学生向け。",
+      "href": "/bolsas#nikkei",
+      "id": "nikkei",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_lingua_cultura_descendentes_info.html"
+    },
+    {
+      "title": "日本語・日本文化研修",
+      "audience": "universitario",
+      "detail": "大学で日本語を専攻する方向け。",
+      "href": "/bolsas#letras",
+      "id": "letras",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_lingua_cultura_info.html"
+    },
+    {
+      "title": "教員研修留学生",
+      "audience": "professor",
+      "detail": "小中高校の現職教員向け。",
+      "href": "/bolsas#professores",
+      "id": "professores",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_treinamento_professores_info.html"
+    },
+    {
+      "title": "研究留学生",
+      "audience": "graduado",
+      "detail": "日本の大学院での研究。",
+      "href": "/bolsas#pesquisa",
+      "id": "pesquisa",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_pos_info.html"
+    },
+    {
+      "title": "学部留学生",
+      "audience": "medio",
+      "detail": "日本の大学で学士号をめざす。",
+      "href": "/bolsas#graduacao",
+      "id": "graduacao",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_grad_info.html"
+    },
+    {
+      "title": "高等専門学校留学生",
+      "audience": "medio",
+      "detail": "高専で技術を学ぶ。",
+      "href": "/bolsas#tecnica",
+      "id": "tecnica",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_etecnica_info.html"
+    },
+    {
+      "title": "専修学校留学生",
+      "audience": "medio",
+      "detail": "専門学校で実践的に学ぶ。",
+      "href": "/bolsas#profissionalizante",
+      "id": "profissionalizante",
+      "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_profissionalizante_info.html"
+    }
+  ],
+  "audiences": [
+    {
+      "id": "todos",
+      "label": "すべて"
+    },
+    {
+      "id": "medio",
+      "label": "高校卒業（見込み）"
+    },
+    {
+      "id": "universitario",
+      "label": "日本語専攻の大学生"
+    },
+    {
+      "id": "graduado",
+      "label": "大学卒業"
+    },
+    {
+      "id": "professor",
+      "label": "教員"
+    },
+    {
+      "id": "descendente",
+      "label": "日系人"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-12-01",
+      "title": "鈴木総領事の静岡県（浜松市、静岡市）訪問",
+      "place": "浜松・静岡",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101134157.jpg",
+      "ratio": 1.5,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_12_01_cg_visita_provincia_shizuoka.html"
+    },
+    {
+      "date": "2026-11-11",
+      "title": "鈴木総領事のボトゥカトゥ市訪問",
+      "place": "ボトゥカトゥ",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101131782.jpg",
+      "ratio": 1.333,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_11_cg_visita_botucatu.html"
+    },
+    {
+      "date": "2026-11-08",
+      "title": "ビラカロン沖縄県人会創立70周年記念式典",
+      "place": "サンパウロ",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101118669.jpg",
+      "ratio": 1.333,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_8_cg_70_anos_associacao_okinawa_vcarrao.html"
+    },
+    {
+      "date": "2026-11-05",
+      "title": "鈴木総領事のドウラードス訪問",
+      "place": "ドウラードス",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101116787.jpeg",
+      "ratio": 1.333,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_5_cg_dourados.html"
+    },
+    {
+      "date": "2026-11-02",
+      "title": "鈴木総領事のレジストロ市訪問",
+      "place": "レジストロ",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101119622.jpeg",
+      "ratio": 1.776,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_2_cg_visita_registro_72_tooronagashi.html"
+    },
+    {
+      "date": "2026-10-18",
+      "title": "ジャパン・ハウスで熊野古道を紹介",
+      "place": "サンパウロ",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101104764.jpg",
+      "ratio": 1.333,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_10_18_cg_kumanokodo_jhsp.html"
+    },
+    {
+      "date": "2026-10-17",
+      "title": "茨城県の共創型ビジネスイベントと県人会記念式典",
+      "place": "サンパウロ",
+      "image": "https://www.sp.br.emb-japan.go.jp/files/101108619.jpg",
+      "ratio": 1.333,
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_10_17_cg_evento_ibaraki.html"
+    }
+  ],
+  "bulletins": [
+    {
+      "date": "2026-12-23",
+      "title": "2027年1月の休館日のお知らせ",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_23_12_feriado_janeiro.html"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "旅券オンライン申請と電子戸籍パスの一時停止",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_12_09_ryoken_maintenance_00001.html"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "地域特産品イベント「Discover Japan Flavors」の開催",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_30_cga_discover_japan_flavors.html"
+    },
+    {
+      "date": "2026-11-18",
+      "title": "ツパン市・バストス市での領事出張サービス",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_18_shucchou_service_tupa_bastos.html"
+    }
+  ],
+  "footer": {
+    "links": [
+      {
+        "title": "総領事メッセージ",
+        "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/mensagem_jp.html"
+      },
+      {
+        "title": "二国間関係",
+        "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/nikokukankei_jp.html"
+      },
+      {
+        "title": "外務省",
+        "href": "https://www.mofa.go.jp/mofaj/"
+      },
+      {
+        "title": "海外安全ホームページ",
+        "href": "https://www.anzen.mofa.go.jp/"
+      },
+      {
+        "title": "ジェトロ",
+        "href": "https://www.jetro.go.jp/"
+      },
+      {
+        "title": "国際交流基金",
+        "href": "https://www.jpf.go.jp/"
+      }
+    ],
+    "social": [
+      {
+        "title": "Facebook",
+        "href": "https://www.facebook.com/JapanConsSaoPaulo/"
+      },
+      {
+        "title": "Instagram",
+        "href": "https://www.instagram.com/consuladogeraljapao_sp/"
+      },
+      {
+        "title": "LinkedIn",
+        "href": "https://www.linkedin.com/company/consulado-geral-do-japao-em-sao-paulo/"
+      },
+      {
+        "title": "X",
+        "href": "https://twitter.com/ConsGeralJPN_SP"
+      },
+      {
+        "title": "YouTube",
+        "href": "https://www.youtube.com/channel/UCbCfrf-scgEglm6aSVU33Cg"
+      }
+    ]
+  },
+  "visa": {
+    "short": [
+      {
+        "title": "観光・知人訪問",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101099679.pdf"
+      },
+      {
+        "title": "親族訪問",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100413413.pdf"
+      },
+      {
+        "title": "商用",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100413414.pdf"
+      },
+      {
+        "title": "学会・アマチュアスポーツ大会などの参加",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100413415.pdf"
+      }
+    ],
+    "work": [
+      {
+        "title": "教授、芸術、技術、研究、教育など",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000377880.pdf"
+      },
+      {
+        "title": "特定技能（在留資格認定証明書が必要）",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000520421.pdf"
+      }
+    ],
+    "study": [
+      {
+        "title": "文化活動、研修、留学、家族滞在",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000377876.pdf"
+      }
+    ],
+    "holiday": [
+      {
+        "title": "ワーキング・ホリデー",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101118478.pdf"
+      },
+      {
+        "title": "履歴書",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101117465.pdf"
+      },
+      {
+        "title": "1年間の滞在予定概要",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101117477.pdf"
+      },
+      {
+        "title": "誓約書",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101117472.pdf"
+      },
+      {
+        "title": "同意書（任意）",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101117473.pdf"
+      },
+      {
+        "title": "アンケート用紙",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/101117474.pdf"
+      }
+    ],
+    "yonsei": [
+      {
+        "title": "特定活動（日系四世）",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000378970.pdf"
+      }
+    ],
+    "family": [
+      {
+        "title": "日本人の配偶者",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000238868.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000238869.pdf"
+      },
+      {
+        "title": "日本人の子",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000238870.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000238871.pdf"
+      },
+      {
+        "title": "日本人の子の配偶者",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000238872.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000238873.pdf"
+      },
+      {
+        "title": "日本人の孫",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000238874.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000238876.pdf"
+      },
+      {
+        "title": "日本人の孫の配偶者",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000238877.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000238878.pdf"
+      },
+      {
+        "title": "日本に住む定住者などの未成年の子",
+        "plain": "https://www.sp.br.emb-japan.go.jp/files/000238879.pdf",
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000238880.pdf"
+      },
+      {
+        "title": "永住者の配偶者",
+        "plain": null,
+        "certified": "https://www.sp.br.emb-japan.go.jp/files/000238881.pdf"
+      }
+    ],
+    "forms": [
+      {
+        "title": "査証申請書（ポルトガル語版）",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100315780.pdf"
+      },
+      {
+        "title": "日程表",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000503966.pdf"
+      },
+      {
+        "title": "会社の派遣状（ポルトガル語版）",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/000236962.pdf"
+      },
+      {
+        "title": "身元保証書",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100116229.pdf"
+      },
+      {
+        "title": "招聘理由書（個人が招く場合）",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100116233.pdf"
+      }
+    ],
+    "fees": [
+      {
+        "name": "一次査証",
+        "value": "R$ 576"
+      },
+      {
+        "name": "数次査証",
+        "value": "R$ 1.154"
+      },
+      {
+        "name": "再入国許可の有効期間延長",
+        "value": "R$ 116"
+      }
+    ],
+    "feesNote": "2026年7月1日以降の申請に適用される金額です。インド国籍の方の査証手数料は R$ 32 です。",
+    "evisa": "https://www.evisa.mofa.go.jp/personal/login",
+    "exemptions": "https://www.mofa.go.jp/mofaj/toko/visa/tanki/novisa.html",
+    "nomad": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_24_04_24_digital_nomade.html",
+    "source": "https://www.sp.br.emb-japan.go.jp/itpr_ja/visto_jp.html",
+    "updated": "2026-12-28"
+  },
+  "passport": {
+    "form": "https://www.mofa.go.jp/mofaj/toko/passport/download/top.html",
+    "photo": "https://www.mofa.go.jp/mofaj/files/100171389.pdf",
+    "consent": "https://www.sp.br.emb-japan.go.jp/files/101075990.pdf",
+    "fees": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jtaxa_servicos_consulares.html",
+    "track": "https://www.epassport.ezairyu.mofa.go.jp/RP/",
+    "trackHelp": "https://www.sp.br.emb-japan.go.jp/files/101056422.pdf",
+    "source": "https://www.sp.br.emb-japan.go.jp/itpr_ja/passaporte_shinsei_jp.html",
+    "updated": "2026-07-01"
+  },
+  "records": {
+    "source": "https://www.sp.br.emb-japan.go.jp/itpr_ja/registro1_jp.html",
+    "updated": "2026-06-18",
+    "events": [
+      {
+        "id": "nascimento",
+        "kanji": "生",
+        "name": "子が生まれた",
+        "todoke": "出生届・国籍留保の届",
+        "deadline": "birth",
+        "lead": "出生届と同時に、日本国籍を留保する意思を届け出ます。",
+        "warning": "生まれた日を含めて3か月を過ぎると受け付けられず、お子さまは出生時にさかのぼって日本国籍を失います。",
+        "docs": [
+          "出生証明書の認証付き写し（Cópia autenticada）2部。うち1部はそのコピーで可",
+          "出生証明書の日本語訳文",
+          "出生届書 2部"
+        ],
+        "notes": [
+          "ご両親の婚姻届がまだの場合は、出生届より前か同時に提出してください。",
+          "婚姻前に生まれた子で父のみが日本人の場合は、出生前の胎児認知が必要です。事前にご相談ください。",
+          "名前にはひらがな、カタカナ、人名用漢字が使えます。アルファベットや記号は使えません。"
+        ],
+        "links": [
+          {
+            "title": "出生届書",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100950359.pdf"
+          },
+          {
+            "title": "記入例（父母とも日本国籍）",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100950360.pdf"
+          },
+          {
+            "title": "出生証明書の訳文様式",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100950357.pdf"
+          }
+        ]
+      },
+      {
+        "id": "casamento",
+        "kanji": "婚",
+        "name": "結婚した",
+        "todoke": "婚姻届",
+        "deadline": "3m",
+        "lead": "ブラジルの方式で成立した婚姻を、戸籍に記載するための届出です。",
+        "docs": [
+          "婚姻証明書の認証付き写し（Cópia autenticada）2部。うち1部はそのコピーで可",
+          "婚姻証明書の日本語訳文",
+          "婚姻届書 2部",
+          "配偶者がブラジル人の場合：身分証（RG）の認証付き写し2部と日本語訳文"
+        ],
+        "notes": [
+          "届出がないと、お子さまを夫婦の子として戸籍に記載できません。",
+          "外国人配偶者の氏に変更する届出は、婚姻成立から6か月以内です。その後は家庭裁判所の許可が必要です。",
+          "日本人同士なら、総領事館に直接届け出る「領事婚」もできます。"
+        ],
+        "links": [
+          {
+            "title": "婚姻届書",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100949933.pdf"
+          },
+          {
+            "title": "記入例（妻のみ日本国籍）",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100950352.pdf"
+          },
+          {
+            "title": "記入例（夫のみ日本国籍）",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100951211.pdf"
+          },
+          {
+            "title": "婚姻証明書の訳文様式",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100950561.pdf"
+          }
+        ]
+      },
+      {
+        "id": "divorcio",
+        "kanji": "離",
+        "name": "離婚した",
+        "todoke": "離婚届",
+        "deadline": null,
+        "lead": "ご夫婦の国籍によって手続きが異なります。",
+        "docs": [
+          "日本人同士がブラジルで離婚した場合：離婚の記載がある婚姻証明書の認証付き写し 3部",
+          "日本人とブラジル人の場合：離婚の記載がある婚姻証明書の認証付き写し"
+        ],
+        "notes": [
+          "日本人同士は、総領事館で協議離婚の届出もできます。",
+          "一方がブラジル人の場合は、先にブラジルの方式で離婚を成立させてください。",
+          "2026年4月1日から、離婚後の親権者を父母双方または一方に定められるようになりました。"
+        ],
+        "links": []
+      },
+      {
+        "id": "obito",
+        "kanji": "弔",
+        "name": "家族が亡くなった",
+        "todoke": "死亡届",
+        "deadline": "3m",
+        "lead": "死亡の事実を知った日から3か月以内に届け出ます。親族であれば国籍は問いません。",
+        "docs": [
+          "死亡証明書の認証付き写し（Cópia autenticada）2部。うち1部はそのコピーで可",
+          "死亡証明書の日本語訳文",
+          "死亡届書 2部",
+          "ブラジル人が届け出る場合：身分証明書（Identidade）"
+        ],
+        "notes": [
+          "亡くなった方の婚姻届がまだの場合は、死亡届より前か同時に提出してください。",
+          "届出がないと、相続やご家族のその後の届出に支障が出ることがあります。"
+        ],
+        "links": [
+          {
+            "title": "死亡届書",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100950385.pdf"
+          },
+          {
+            "title": "記入例（届出人が日本国籍）",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100951218.pdf"
+          },
+          {
+            "title": "記入例（届出人がブラジル国籍）",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100950387.pdf"
+          },
+          {
+            "title": "死亡証明書の訳文様式",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100950363.pdf"
+          }
+        ]
+      },
+      {
+        "id": "residencia",
+        "kanji": "住",
+        "name": "ブラジルに住んでいる",
+        "todoke": "在留届",
+        "deadline": null,
+        "lead": "海外に3か月以上お住まいの方に義務づけられた届出です。事件や災害のとき、総領事館が安否を確かめる手がかりになります。",
+        "docs": [
+          "在留届の用紙、またはORRネットでの登録"
+        ],
+        "notes": [
+          "ORRネットのほか、窓口、郵便、メール（cgjcertidao3@sp.mofa.go.jp）でも届け出できます。"
+        ],
+        "links": [
+          {
+            "title": "ORRネット",
+            "href": "https://www.ezairyu.mofa.go.jp/RRnet/index.html"
+          },
+          {
+            "title": "在留届用紙",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100817242.pdf"
+          }
+        ]
+      },
+      {
+        "id": "mudanca",
+        "kanji": "越",
+        "name": "住所が変わった",
+        "todoke": "変更届・帰国届・転出届",
+        "deadline": null,
+        "lead": "転居、日本への帰国、他国への転出の際は、忘れずにお知らせください。",
+        "docs": [
+          "該当する届出用紙"
+        ],
+        "notes": [
+          "ORRネットのほか、窓口、郵便、メール（cgjcertidao3@sp.mofa.go.jp）でも届け出できます。",
+          "ORRネットで手続きできるのは、在留届をインターネットで提出した方です。"
+        ],
+        "links": [
+          {
+            "title": "ORRネット",
+            "href": "https://www.ezairyu.mofa.go.jp/RRnet/index.html"
+          },
+          {
+            "title": "変更届用紙",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100817252.pdf"
+          },
+          {
+            "title": "帰国・転出届用紙",
+            "href": "https://www.sp.br.emb-japan.go.jp/files/100817253.pdf"
+          }
+        ]
+      },
+      {
+        "id": "nacionalidade",
+        "kanji": "籍",
+        "name": "ブラジルに帰化した",
+        "todoke": "国籍喪失届",
+        "deadline": "3m",
+        "lead": "自分の意思で外国籍を取得すると日本国籍を失います。3か月以内に届け出てください。",
+        "warning": "届出をせずに日本の旅券を申請すると、虚偽の申請として処罰される場合があります。",
+        "docs": [
+          "ブラジルの帰化証明書または官報"
+        ],
+        "notes": [
+          "生まれながらの重国籍の方は対象外です。",
+          "18歳になる前に重国籍になった方は、20歳までに国籍を選択します。1985年1月1日より前からの重国籍の方は、選択の宣言をしたものとみなされます。"
+        ],
+        "links": []
+      }
+    ]
+  },
+  "grants": {
+    "source": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1.html",
+    "updated": "2026-05-28",
+    "common": [
+      "サンパウロ州、マット・グロッソ州、マット・グロッソ・ド・スール州、三角ミナス地域に住んでいること",
+      "ブラジル国籍で、日本国籍を併せ持たないこと",
+      "現役の軍人でないこと",
+      "日本での留学に支障のない健康状態であること"
+    ],
+    "items": [
+      {
+        "id": "pesquisa",
+        "name": "研究留学生",
+        "ja": "研究",
+        "window": {
+          "from": [
+            5,
+            4
+          ],
+          "to": [
+            5,
+            27
+          ],
+          "label": "2026年5月4日〜27日",
+          "forecast": false
+        },
+        "duration": "最長2年",
+        "monthly": "143,000〜145,000円",
+        "needs": [
+          "大学を卒業していること",
+          "奨学金の開始時に34歳以下",
+          "日本語と英語の試験",
+          "専攻分野に沿った研究計画"
+        ],
+        "note": "大学の試験に合格すれば、修士・博士課程に進むこともできます。",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_pos_info.html"
+      },
+      {
+        "id": "graduacao",
+        "name": "学部留学生",
+        "ja": "学部",
+        "window": {
+          "from": [
+            6,
+            1
+          ],
+          "to": [
+            6,
+            26
+          ],
+          "label": "2026年6月1日〜26日",
+          "forecast": false
+        },
+        "duration": "5年",
+        "monthly": "117,000円",
+        "needs": [
+          "高校を卒業、または卒業見込み",
+          "2002年4月2日より後の生まれ",
+          "日本語または英語が上級であること",
+          "日本語の試験が0点の場合は失格"
+        ],
+        "note": "最初の1年は、日本語を含む予備教育です。",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_grad_info.html"
+      },
+      {
+        "id": "tecnica",
+        "name": "高等専門学校留学生",
+        "ja": "高専",
+        "window": {
+          "from": [
+            6,
+            1
+          ],
+          "to": [
+            6,
+            26
+          ],
+          "label": "2026年6月1日〜26日",
+          "forecast": false
+        },
+        "duration": "4年",
+        "monthly": "117,000円",
+        "needs": [
+          "高校を卒業、または卒業見込み",
+          "2002年4月2日より後の生まれ",
+          "多くの分野で日本語、英語、数学、物理の試験"
+        ],
+        "note": "1年間の予備教育のあと、高専の3年次に編入します。",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_etecnica_info.html"
+      },
+      {
+        "id": "profissionalizante",
+        "name": "専修学校留学生",
+        "ja": "専修",
+        "window": {
+          "from": [
+            6,
+            1
+          ],
+          "to": [
+            6,
+            26
+          ],
+          "label": "2026年6月1日〜26日",
+          "forecast": false
+        },
+        "duration": "3年",
+        "monthly": "117,000円",
+        "needs": [
+          "高校を卒業、または卒業見込み",
+          "2002年4月2日より後の生まれ",
+          "日本語、英語、数学の試験"
+        ],
+        "note": "技術、栄養、教育、経営、服飾などの分野があります。",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_profissionalizante_info.html"
+      },
+      {
+        "id": "professores",
+        "name": "教員研修留学生",
+        "ja": "教員",
+        "window": {
+          "from": [
+            1,
+            12
+          ],
+          "to": [
+            2,
+            13
+          ],
+          "label": "2027年1月の見込み",
+          "forecast": true
+        },
+        "duration": "1年6か月",
+        "monthly": "143,000円",
+        "needs": [
+          "小中高校での教員経験が5年",
+          "奨学金の開始時に34歳以下",
+          "現職の教員であること",
+          "日本語または英語が堪能であること"
+        ],
+        "note": "2026年度の条件です。新しい募集要項をご確認ください。",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_treinamento_professores_info.html"
+      },
+      {
+        "id": "letras",
+        "name": "日本語・日本文化研修",
+        "ja": "日研",
+        "window": {
+          "from": [
+            1,
+            12
+          ],
+          "to": [
+            2,
+            13
+          ],
+          "label": "2027年1月の見込み",
+          "forecast": true
+        },
+        "duration": "1年",
+        "monthly": "117,000円",
+        "needs": [
+          "大学で日本語を専攻中（最初と最後の学年を除く）",
+          "18〜29歳",
+          "日本語能力試験N3程度"
+        ],
+        "note": "2026年度の条件です。新しい募集要項をご確認ください。授業は日本語で行われ、帰国後に在籍大学を卒業する必要があります。",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_lingua_cultura_info.html"
+      },
+      {
+        "id": "nikkei",
+        "name": "日本語・日本文化研修（日系人）",
+        "ja": "日系",
+        "window": {
+          "from": [
+            1,
+            12
+          ],
+          "to": [
+            2,
+            13
+          ],
+          "label": "2027年1月の見込み",
+          "forecast": true
+        },
+        "duration": "1年",
+        "monthly": "117,000円",
+        "needs": [
+          "日系人であること",
+          "大学に在学中（専攻不問、最初と最後の学年を除く）",
+          "18〜29歳",
+          "日本語能力試験N4程度"
+        ],
+        "note": "2026年度の条件です。新しい募集要項をご確認ください。授業は日本語で行われ、帰国後に在籍大学を卒業する必要があります。",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/bolsa1_lingua_cultura_descendentes_info.html"
+      },
+      {
+        "id": "jet",
+        "name": "JETプログラム",
+        "ja": "交流",
+        "window": {
+          "from": [
+            11,
+            25
+          ],
+          "to": [
+            12,
+            18
+          ],
+          "label": "2026年11月25日〜12月18日",
+          "forecast": false
+        },
+        "duration": "1年ごとに更新",
+        "monthly": "",
+        "needs": [
+          "ブラジル国籍の方の職種：国際交流員（CIR）、スポーツ国際交流員（SEA）",
+          "上の日程はCIRの募集期間です"
+        ],
+        "note": "奨学金ではなく、日本の自治体などでの仕事です。",
+        "official": "https://www.sp.br.emb-japan.go.jp/itpr_pt/jetprogramme.html"
+      }
+    ]
+  },
+  "culture": {
+    "source": "https://www.sp.br.emb-japan.go.jp/itpr_pt/material.html",
+    "updated": "2020-01-27",
+    "items": [
+      "パンフレットや小物のセット",
+      "着物と法被",
+      "模型（教員向け）",
+      "日本の国旗",
+      "DVD・CD"
+    ],
+    "rules": [
+      "無料で1週間お貸しします。",
+      "各種類につき1校1点までです。",
+      "予約はできません。当日ある物の中からお選びください。",
+      "依頼状に記載された方が、ご本人で受け取りと返却をしてください。",
+      "屋内でのみご使用ください。",
+      "布製品は洗濯し、アイロンをかけてお返しください。"
+    ],
+    "hours": "月曜〜金曜 9:00〜11:00、13:30〜16:30",
+    "models": [
+      {
+        "title": "生徒向けの依頼状見本（ポルトガル語）",
+        "href": "https://www.sp.br.emb-japan.go.jp/files/100789488.pdf"
+      }
+    ],
+    "apc": {
+      "form": "https://www.sp.br.emb-japan.go.jp/files/100511059.docx",
+      "email": "cgjeconomia2@sp.mofa.go.jp",
+      "source": "https://www.sp.br.emb-japan.go.jp/itpr_ja/apc_jp.html",
+      "limit": "1,000万円",
+      "areas": [
+        "保健・医療：病棟の建設、医療機材",
+        "基礎教育：教室の建設、机や椅子",
+        "民生・環境：井戸、貯水タンク"
+      ],
+      "who": "NGO、地方政府、教育・医療機関などの非営利団体。",
+      "not": "人件費や事務所経費などの運営費は対象になりません。"
+    }
+  }
+}
