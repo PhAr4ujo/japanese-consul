@@ -4,7 +4,7 @@
 .passage b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 min(52vw, 58svh)/1 var(--display); color: var(--ink); }
 
 /* ---------- Page heading ---------- */
-.page-head { min-height: max(70svh, 34rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(6.5rem, 17svh, 10rem) var(--gutter) 3.2rem; color: var(--ai); transition: color .5s; }
+.page-head { min-height: max(70svh, 34rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(6.5rem, 17svh, 10rem) var(--gutter) 3.2rem; color: var(--ai); transition: color .12s; }
 .site[data-sky='dark'] .page-head { color: #fff; }
 .page-title { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; max-width: 39rem; }
 .page-head .tate { font-size: clamp(2.2rem, 4.4vw, 4rem); color: inherit; }

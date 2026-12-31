@@ -1,9 +1,10 @@
 import * as THREE from 'three'
-import { R, place } from './kit'
-import { buildIslands, buildJapan, buildSaoPaulo, buildShip, buildWave, buildWhale } from './landmarks'
+import { R, detail, place } from './kit'
+import { buildCar, buildIslands, buildJapan, buildSaoPaulo, buildShip, buildAuto, buildWalker, buildWave, buildWhale } from './landmarks'
+import { leafShapes } from './flora'
 
 function buildBall() {
-  const ball = new THREE.SphereGeometry(R, 220, 160).rotateX(Math.PI / 2)
+  const ball = new THREE.SphereGeometry(R, detail.lite ? 150 : 220, detail.lite ? 110 : 160).rotateX(Math.PI / 2)
   const p = ball.attributes.position, v = new THREE.Vector3(), at = new THREE.Vector3()
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i).normalize()
@@ -15,10 +16,16 @@ function buildBall() {
   return ball
 }
 
-export const buildWorld = () => ({ ball: buildBall(), sp: buildSaoPaulo(), jp: buildJapan(), ship: buildShip(), wave: buildWave(), isles: buildIslands(), whale: buildWhale() })
+export const buildWorld = (lite = false) => {
+  detail.lite = lite
+  const sp = buildSaoPaulo(), jp = buildJapan()
+  const leaves = (k: typeof sp) => (['bloom', 'leaf', 'blade'] as const).map((kind) => k.buildLeaves(kind, leafShapes[kind]()))
+  const [spBloom, spLeaf, spBlade] = leaves(sp), [jpBloom, jpLeaf, jpBlade] = leaves(jp)
+  return { ball: buildBall(), sp: sp.build(), jp: jp.build(), spBloom, spLeaf, spBlade, jpBloom, jpLeaf, jpBlade, auto: buildAuto('#c8322f'), taxi: buildAuto('#f4f1ea'), bus: buildAuto('#2a62a6', true), folk0: buildWalker(0), folk1: buildWalker(1), folk2: buildWalker(2), folk3: buildWalker(3), folk4: buildWalker(9), ship: buildShip(), wave: buildWave(), isles: buildIslands(), whale: buildWhale(), car: buildCar(0), nose: buildCar(1), tail: buildCar(-1) }
+}
 export type WorldGeometry = ReturnType<typeof buildWorld>
 
-type Raw = { array: Float32Array | Uint16Array | Uint32Array; size: number }
+type Raw = { array: Float32Array | Uint16Array | Uint32Array; size: number; copies?: boolean }
 export type Packed = Record<string, { index: Raw | null; attributes: Record<string, Raw> }>
 
 export function pack(world: WorldGeometry) {
@@ -26,7 +33,7 @@ export function pack(world: WorldGeometry) {
   const raw = (a: { array: ArrayLike<number>; itemSize: number }): Raw => {
     const array = a.array as Raw['array']
     buffers.add(array.buffer as ArrayBuffer)
-    return { array, size: a.itemSize }
+    return { array, size: a.itemSize, copies: a instanceof THREE.InstancedBufferAttribute }
   }
   const packed: Packed = {}
   for (const [name, g] of Object.entries(world)) {

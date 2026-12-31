@@ -1,3 +1,4 @@
+@property --fold { syntax: '<length>'; inherits: true; initial-value: 0px; }
 /* The body face draws º and ª too large */
 @font-face { font-family: Ordinal; src: local('Arial'), local('Liberation Sans'), local('Roboto'); unicode-range: U+00AA, U+00BA; }
 :root {
@@ -54,7 +55,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.1; te
 main, .footer { position: relative; z-index: 1; }
 
 /* ---------- Header ---------- */
-.header { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; gap: 2rem; padding: .85rem var(--gutter); color: var(--ai); background: var(--kami); transition: background .3s, color .3s; }
+.header { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; gap: 2rem; padding: .85rem var(--gutter); color: var(--ai); background: var(--kami); transition: background .3s, color .12s; }
 .header[data-over='true'] { background: transparent; }
 .site[data-sky='dark'] .header[data-over='true'] { color: #fff; }
 .brand { display: grid; line-height: 1.25; text-decoration: none; margin-right: auto; }
@@ -71,7 +72,7 @@ main, .footer { position: relative; z-index: 1; }
 
 /* ---------- Hero ---------- */
 .hero { height: 360svh; touch-action: pan-y; }
-.hero-view { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(6rem, 15svh, 9.5rem) var(--gutter) 1.75rem; color: var(--ai); cursor: grab; transition: color .5s; user-select: none; }
+.hero-view { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(6rem, 15svh, 9.5rem) var(--gutter) 1.75rem; color: var(--ai); cursor: grab; transition: color .12s; user-select: none; }
 .hero-view:active { cursor: grabbing; }
 .site[data-sky='dark'] .hero-view { color: #fff; }
 .hero-text { display: grid; max-width: 40rem; }
@@ -217,6 +218,27 @@ main, .footer { position: relative; z-index: 1; }
 .grants [data-fit='false'] a { opacity: .38; }
 .grants [data-fit='false'] a:is(:hover, :focus-visible) { opacity: 1; }
 
+/* ---------- Recommended sites: senjafuda pasted on a gate ---------- */
+.fuda { padding-block: clamp(5rem, 9vw, 8rem); background: var(--sakura); }
+.fuda .tate { color: var(--ai); }
+.fuda .head p { color: var(--ai); }
+.fuda-wall { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 4vw, 3.5rem) clamp(2rem, 4vw, 4rem); }
+.fuda h3 { margin-bottom: 1rem; font-size: 1.5rem; }
+.fuda ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+.fuda li { display: grid; grid-template-columns: minmax(0, 1fr); filter: drop-shadow(0 1px 1px rgb(22 48 92 / .3)); }
+.fuda li a { --fold: 0px; position: relative; display: flex; flex-direction: column; min-height: 23rem; padding: 1.4rem .85rem 1rem; background: #fff; text-decoration: none;
+  box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 9px var(--ai); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%); transition: --fold .3s cubic-bezier(.2, .8, .2, 1); }
+.fuda li:nth-child(3n + 2) a { background: var(--ai); color: #fff; box-shadow: inset 0 0 0 5px var(--ai), inset 0 0 0 7px #fff; }
+/* The corner peels off the gate */
+.fuda li a::after { content: ''; position: absolute; right: 0; bottom: 0; width: var(--fold); height: var(--fold); background: linear-gradient(135deg, var(--ipe) 50%, transparent 50%); }
+.fuda li a:is(:hover, :focus-visible) { --fold: 34px; }
+.fuda li:has(:focus-visible) { outline: 3px solid var(--ai); outline-offset: 3px; }
+.fuda b { flex: 1; align-self: center; white-space: nowrap; padding-bottom: .8rem; writing-mode: vertical-rl; font: 700 clamp(2.7rem, 4.2vw, 3.7rem)/1 var(--display); letter-spacing: .04em; }
+.fuda b[data-long] { font-size: clamp(2.3rem, 3.4vw, 3rem); }
+.fuda li span { display: block; }
+.fuda strong { display: block; hyphens: manual; line-break: strict; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.fuda small { display: block; margin-top: .35rem; font-size: .875rem; line-height: 1.4; }
+
 /* ---------- Visit ---------- */
 .visit { padding-block: clamp(5rem, 9vw, 8rem); background: var(--ai); color: #fff; }
 .visit .tate { color: var(--sakura); }
@@ -327,3 +349,11 @@ address span { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
 }
+@media (max-width: 1100px) { .fuda-wall { grid-template-columns: 1fr; } .fuda li a { min-height: 21rem; } }
+@media (max-width: 640px) {
+  .fuda ul { grid-template-columns: minmax(0, 1fr); }
+  .fuda li a { flex-direction: row; align-items: center; gap: 1rem; min-height: 6.6rem; padding: .9rem 1.2rem; }
+  .fuda b { flex: 0 0 3rem; display: grid; place-items: center; padding: 0; font-size: 1.75rem; }
+  .fuda b[data-long] { font-size: 1.45rem; }
+}
+@media (prefers-reduced-motion: reduce) { .fuda li a { transition: none; } }

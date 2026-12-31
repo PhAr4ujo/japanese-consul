@@ -4,6 +4,7 @@ import { loadDb } from '../lib/data'
 import { pageTitle } from '../lib/meta'
 import { getPlace, onNavigate, parse, places, setPlace } from '../lib/router'
 import { ScrollTrigger, gsap, jumpTo, pauseScroll, scrollTo } from '../lib/motion'
+import { settle, unfold } from '../world/opening'
 import { reducedMotion, world } from '../world/state'
 
 const STRIPS = 5
@@ -31,7 +32,9 @@ export function Passage() {
 
     const arrive = (to: ReturnType<typeof parse>, hash: string, y: number) => {
       flushSync(() => setPlace(to))
-      Object.assign(world, { scroll: places[to.path].angle, drag: 0, intro: 0, lift: 0, footer: 0 })
+      settle()
+      Object.assign(world, { scroll: places[to.path].angle, drag: 0, lift: 0, footer: 0 })
+      unfold(0.45)
       setTitle()
       ScrollTrigger.refresh()
       const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)))

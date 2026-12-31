@@ -10,7 +10,7 @@ export const places: Record<string, Place> = {
   '/visto': { kanji: '旅', color: '#16305c', angle: Math.PI - 0.06, zoom: 1.06, lift: 0.12 },
   '/passaporte': { kanji: '証', color: '#2a62a6', angle: Math.PI / 2 - 0.03, zoom: 1.3, lift: 0.13 },
   '/registros': { kanji: '家', color: '#2b6353', angle: Math.PI - 0.24, zoom: 1.75, lift: 0.12 },
-  '/bolsas': { kanji: '学', color: '#f4bf2f', angle: Math.PI + 0.25, zoom: 1.45, lift: 0.12 },
+  '/bolsas': { kanji: '学', color: '#f4bf2f', angle: Math.PI + 0.17, zoom: 1.45, lift: 0.12 },
   '/cultura': { kanji: '縁', color: '#f3b3c0', angle: -0.3, zoom: 1.75, lift: 0.12 },
 }
 

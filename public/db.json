@@ -625,6 +625,32 @@
       "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_3_reiwa_8_divulgacao_condecorado_sp_comenda.html"
     }
   ],
+  "sites": [
+    { "title": "Viajar", "items": [
+      {"kanji": "入国", "title": "Visit Japan Web", "detail": "Imigração e alfândega preenchidas antes do voo", "href": "https://vjw-lp.digital.go.jp/en/"},
+      {"kanji": "査証", "title": "Japan eVISA", "detail": "Quem pode pedir o visto de turismo pela internet", "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/ptnot_23_03_27_visto_online.html"},
+      {"kanji": "観光", "title": "Travel Japan", "detail": "Destinos e dicas do turismo oficial, em português", "href": "https://www.japan.travel/pt/br/"},
+      {"kanji": "迎賓", "title": "Palácio de Akasaka", "detail": "A casa de hóspedes do Estado, em Tóquio", "href": "https://www.geihinkan.go.jp/en/akasaka/"}
+    ] },
+    { "title": "Estudar", "items": [
+      {"kanji": "日本語", "title": "Vamos estudar japonês", "detail": "Cursos, sites e aplicativos reunidos pelo consulado", "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/vamos_estudar_japones.html"},
+      {"kanji": "留学", "title": "Study in Japan", "detail": "Universidades, exames e bolsas, em inglês", "href": "https://www.studyinjapan.go.jp/en/"},
+      {"kanji": "港", "title": "Minato", "detail": "Aulas de japonês on-line da Fundação Japão", "href": "https://minato-jf.jp/"},
+      {"kanji": "仲間", "title": "Ryugaku", "detail": "Página no Facebook para quem quer estudar no Japão", "href": "https://www.facebook.com/estudenojapao/"}
+    ] },
+    { "title": "Trabalhar e viver", "items": [
+      {"kanji": "仕事", "title": "Open for Professionals", "detail": "Carreira no Japão para estrangeiros, pela JETRO", "href": "https://www.jetro.go.jp/en/hrportal/"},
+      {"kanji": "交流", "title": "Programa JET", "detail": "Intercâmbio para trabalhar em escolas e prefeituras", "href": "https://jetprogramme.org/en/"},
+      {"kanji": "年金", "title": "Previdência japonesa", "detail": "Panfletos em português sobre a aposentadoria", "href": "https://www.nenkin.go.jp/international/pamphlet/portuguese/index.html"},
+      {"kanji": "旅券", "title": "Taxas do passaporte", "detail": "Revisão das taxas do passaporte japonês, em japonês", "href": "https://www.mofa.go.jp/mofaj/ca/pss/pagew_000001_02493.html"}
+    ] },
+    { "title": "Cultura e notícias", "items": [
+      {"kanji": "館", "title": "Japan House São Paulo", "detail": "Exposições e eventos na Avenida Paulista", "href": "https://www.japanhousesp.com.br/"},
+      {"kanji": "日本博", "title": "Japan Cultural Expo", "detail": "Dez mil anos de arte japonesa, em inglês", "href": "https://japanculturalexpo.bunka.go.jp/en/"},
+      {"kanji": "報道", "title": "NHK World", "detail": "Notícias do Japão em português", "href": "https://www3.nhk.or.jp/nhkworld/pt/"},
+      {"kanji": "雑誌", "title": "Niponica", "detail": "Revista ilustrada sobre o Japão de hoje", "href": "https://web-japan.org/niponica/index_en.html"}
+    ] }
+  ],
   "footer": {
     "links": [
       {

@@ -10,6 +10,7 @@ import { Alerts } from './sections/Alerts'
 import { Noren } from './sections/Noren'
 import { Emaki } from './sections/Emaki'
 import { Study } from './sections/Study'
+import { Fuda } from './sections/Fuda'
 import { Visit } from './sections/Visit'
 import { Footer } from './sections/Footer'
 import { Passage } from './ui/Passage'
@@ -35,6 +36,7 @@ function Home({ db }: { db: Db }) {
         <Noren db={db} />
         <Emaki db={db} />
         <Study db={db} />
+        <Fuda db={db} />
         <Visit db={db} />
       </div>
     </>

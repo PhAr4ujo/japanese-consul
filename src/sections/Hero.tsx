@@ -3,11 +3,10 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { Db } from '../lib/data'
 import { localTime, officeStatus, period } from '../lib/time'
 import { ScrollTrigger, gsap, scrollTo, useGSAP } from '../lib/motion'
-import { reducedMotion, world } from '../world/state'
+import { world } from '../world/state'
 import { A } from '../ui/A'
 import { Search } from '../ui/Search'
 
-let greeted = false
 const stops = () => t(['São Paulo', 'Oceano', 'Japão'], ['サンパウロ', '大洋', '日本'])
 
 function useClock() {
@@ -39,12 +38,6 @@ export function Hero({ db }: { db: Db }) {
   const status = officeStatus(db, now.sp)
 
   useGSAP(() => {
-    if (!reducedMotion && scrollY < 50 && !greeted) {
-      greeted = true
-      world.intro = -Math.PI * 0.62
-      world.angle = world.intro
-      gsap.to(world, { intro: 0, duration: 2.6, ease: 'power3.inOut' })
-    }
     ScrollTrigger.create({
       trigger: root.current, start: 'top top', end: 'bottom bottom',
       onUpdate: ({ progress: p }) => {
@@ -65,6 +58,7 @@ export function Hero({ db }: { db: Db }) {
   const move = (e: PointerEvent) => {
     const p = point(e), d = drag.current
     if (e.pointerType === 'mouse') world.gust = gsap.utils.clamp(-9, 9, world.gust + (p.x - world.pointer.x) * 14)
+    world.stir = Math.min(1, world.stir + Math.hypot(p.x - world.pointer.x, p.y - world.pointer.y) * 2.5)
     Object.assign(world.pointer, p)
     if (!d) return
     const dx = e.clientX - d.x

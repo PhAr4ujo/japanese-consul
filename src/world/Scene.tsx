@@ -3,10 +3,14 @@ import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Bloom, EffectComposer } from '@react-three/postprocessing'
 import type { BloomEffect } from 'postprocessing'
-import { JP, R, SEA, SOUTH, SP, place, rng } from './kit'
-import { packedWorld } from './preload'
+import { R, SEA, SOUTH, place, rng } from './kit'
+import { Petals } from './flight'
+import { Hanabi, flash } from './hanabi'
+import { Smoke, Spray, Strollers, Traffic, Train } from './sea'
+import { lite, packedWorld } from './preload'
 import type { WorldGeometry } from './geometry'
-import { paper, planetMaterial, shared } from './material'
+import { paper, planetMaterial, shadowOf, shared } from './material'
+import { Ink } from './ink'
 import { sampleSky, sky } from './sky'
 import { isDark, reducedMotion, world } from './state'
 import { localTime } from '../lib/time'
@@ -14,11 +18,12 @@ import { localTime } from '../lib/time'
 const { damp, lerp, clamp, euclideanModulo } = THREE.MathUtils
 
 const worldGeometry: Promise<WorldGeometry> = packedWorld.then(async (packed) => {
-  if (!packed) return (await import('./geometry')).buildWorld()
+  if (!packed) return (await import('./geometry')).buildWorld(lite)
   return Object.fromEntries(Object.entries(packed).map(([name, { index, attributes }]) => {
-    const g = new THREE.BufferGeometry()
+    const g = attributes.aAt ? new THREE.InstancedBufferGeometry() : new THREE.BufferGeometry()
     if (index) g.setIndex(new THREE.BufferAttribute(index.array, index.size))
-    for (const [k, a] of Object.entries(attributes)) g.setAttribute(k, new THREE.BufferAttribute(a.array, a.size))
+    for (const [k, a] of Object.entries(attributes)) g.setAttribute(k, a.copies ? new THREE.InstancedBufferAttribute(a.array, a.size) : new THREE.BufferAttribute(a.array, a.size))
+    if (g instanceof THREE.InstancedBufferGeometry) g.instanceCount = attributes.aAt.array.length / 3
     return [name, g]
   })) as unknown as WorldGeometry
 })
@@ -27,12 +32,16 @@ const WHITE = new THREE.Color('#ffffff')
 
 /** Runs first each frame: journey angle, local hour, sky, light and camera. */
 function Director() {
-  const { camera, scene, size } = useThree()
+  const { camera, scene, size, gl } = useThree()
   const sun = useRef<THREE.DirectionalLight>(null!)
   const fill = useRef<THREE.HemisphereLight>(null!)
   const look = useMemo(() => new THREE.Vector3(), [])
+  const ray = useMemo(() => new THREE.Vector3(), [])
   const spHour = useRef(localTime('sp').hour)
   const tick = useRef(0)
+  const before = useRef(world.angle)
+  const placed = useRef(false)
+  const odd = useRef(false)
   const zoom = useRef(world.zoom)
   const lift = useRef(world.viewLift)
 
@@ -43,13 +52,18 @@ function Director() {
     return () => { scene.remove(target) }
   }, [scene])
 
+  useEffect(() => { gl.shadowMap.autoUpdate = false; return () => { gl.shadowMap.autoUpdate = true } }, [gl])
+
   useFrame((_, raw) => {
     const dt = Math.min(raw, 0.05)
     if ((tick.current += dt) > 5) { tick.current = 0; spHour.current = localTime('sp').hour }
-    if (!world.dragging) world.drag = damp(world.drag, 0, 1.6, dt)
     world.gust = damp(world.gust, 0, 1.5, dt)
+    if (!world.dragging) world.drag = damp(world.drag, 0, 1.6, dt)
     const target = world.scroll + world.drag + world.intro
     world.angle = reducedMotion ? target : damp(world.angle, target, 7, dt)
+    world.speed = damp(world.speed, clamp((world.angle - before.current) / Math.max(dt, 0.001), -4, 4), 5, dt)
+    before.current = world.angle
+    world.stir = damp(world.stir, 0, 1.8, dt)
     world.hour = euclideanModulo(spHour.current + (world.angle / Math.PI) * 12, 24)
 
     sampleSky(world.hour)
@@ -60,7 +74,15 @@ function Director() {
     sun.current.intensity = sky.sun
     fill.current.color.copy(sky.mid).lerp(WHITE, 0.35)
     fill.current.groundColor.copy(sky.low).multiplyScalar(0.6)
-    fill.current.intensity = sky.fill
+    // Shadows are the heaviest pass: every other frame is enough unless the planet turns or unfolds.
+    odd.current = !odd.current
+    if (odd.current || Math.abs(world.speed) > 0.02 || world.unfold < 1) gl.shadowMap.needsUpdate = true
+    shared.uAngle.value = world.angle
+    shared.uUnfold.value = world.unfold
+    shared.uStill.value = reducedMotion ? 1 : 0
+    shared.uLight.value.copy(sky.light).lerp(WHITE, 0.35).multiplyScalar(lerp(1, 0.62, sky.night))
+    flash.level = damp(flash.level, 0, 4, dt)
+    fill.current.intensity = sky.fill + flash.level * 1.6
     const side = Math.cos((world.hour / 24) * Math.PI * 2) // -1 at noon
     sun.current.position.set(lerp(-9, 11, clamp((world.hour - 6) / 12, 0, 1)), R + 13 - side, 13)
 
@@ -70,16 +92,28 @@ function Director() {
     const half = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))
     const wide = aspect > 1
     zoom.current = damp(zoom.current, lerp(world.zoom, 1, world.footer), 5, dt)
-    lift.current = damp(lift.current, world.viewLift * (1 - world.footer) + world.lift, 9, dt)
+    lift.current = damp(lift.current, world.viewLift * (wide ? 1 : 0.15) * (1 - world.footer) + world.lift, 9, dt)
     const dist = (wide ? Math.max(25, 38 / (2 * half * aspect)) : 12.5 / (2 * half * aspect)) / zoom.current
+      // Pull back for the opening shot, and a little whenever the planet turns fast.
+      + world.dive * (wide ? 46 : 34) + (reducedMotion ? 0 : Math.min(Math.abs(world.speed) * 2.4, 4.5))
     const H = 2 * dist * half
-    const cx = wide ? -H * aspect * 0.12 : 0
-    const cy = R + H * ((wide ? 0.13 : 0.2) - lift.current)
-    const px = reducedMotion ? 0 : world.pointer.x, py = reducedMotion ? 0 : world.pointer.y
-    cam.position.x = damp(cam.position.x, cx + px * 0.9, 3, dt)
-    cam.position.y = damp(cam.position.y, cy + 3.2 / zoom.current + py * 0.5, 3, dt)
-    cam.position.z = dist
+    const cx = wide ? -H * aspect * lerp(0.12, 0.19, world.dive) : 0
+    const cy = lerp(R + H * ((wide ? 0.13 : 0.2) - lift.current), 0, world.dive)
+    const calm = reducedMotion ? 0 : 1, px = world.pointer.x * calm, py = world.pointer.y * calm
+    const ease = world.dive > 0.001 ? 9 : 3, x = cx + px * 0.9, y = cy + 3.2 / zoom.current + py * 0.5
+    cam.position.x = placed.current ? damp(cam.position.x, x, ease, dt) : x
+    const tilt = world.dive * 0.95
+    const high = y + Math.sin(tilt) * dist
+    cam.position.y = placed.current ? damp(cam.position.y, high, ease, dt) : high
+    placed.current = true
+    cam.position.z = Math.cos(tilt) * dist
     cam.lookAt(look.set(cx + px * 0.25, cy, 0))
+    if (!reducedMotion) cam.rotateZ(clamp(world.speed * 0.03, -0.06, 0.06))
+    cam.updateMatrixWorld()
+    ray.set(world.pointer.x, world.pointer.y, 0.5).unproject(cam).sub(cam.position)
+    ray.multiplyScalar((2 - cam.position.z) / ray.z).add(cam.position)
+    shared.uCursor.value.set(ray.x, ray.y, 2, reducedMotion ? 0 : world.stir)
+    shared.uWide.value = wide ? 1 : 0
     shared.uHazeNear.value = dist + 1
     shared.uHazeFar.value = dist + 22
   }, -2)
@@ -153,13 +187,20 @@ function Sky() {
   return <mesh material={mat} renderOrder={-10} frustumCulled={false}><planeGeometry args={[2, 2]} /></mesh>
 }
 
+const wavePeriod = 7.5
+
 function Planet() {
   const group = useRef<THREE.Group>(null!)
   const ship = useRef<THREE.Group>(null!)
   const waves = useRef<THREE.Group>(null!)
   const whale = useRef<THREE.Group>(null!)
   const geo = use(worldGeometry)
-  const mats = useMemo(() => ({ paper: paper({ side: THREE.DoubleSide }), planet: planetMaterial() }), [])
+  useMemo(() => { shared.uLeaf.value = lite ? 1.3 : 1 }, [])
+  const mats = useMemo(() => ({ paper: paper({ side: THREE.DoubleSide }), shadow: shadowOf(), planet: planetMaterial(), tree: paper({ side: THREE.DoubleSide }, undefined, 'tree'), grass: paper({ side: THREE.DoubleSide }, undefined, 'grass'), leafShadow: shadowOf(undefined, true) }), [])
+  const breakers = useMemo(() => Array.from({ length: 4 }, () => {
+    const uCurl = { value: 0 }, uAge = { value: 9 }
+    return { uCurl, uAge, mat: paper({ side: THREE.DoubleSide }, uCurl), shadow: shadowOf(uCurl) }
+  }), [])
   const at = useMemo(() => ({
     ship: place(SEA - 0.03, 0.06, 0.25), whale: place(SOUTH, 0.05),
     waves: [place(SEA - 0.3, 0.02, 0.1, 1.15), place(SEA + 0.2, 0.24, -0.15, 0.5), place(SEA + 0.24, -0.16, 0.1, 0.95), place(SEA - 0.12, 0.3, 0.05, 0.36)],
@@ -168,31 +209,50 @@ function Planet() {
   useFrame(() => {
     const t = shared.uTime.value
     group.current.rotation.z = world.angle
-    ship.current.rotation.set(0, 0, Math.sin(t * 0.9) * 0.05)
-    ship.current.position.y = 0.12 + Math.sin(t * 1.1) * 0.08
+    // The ship climbs each swell bow first.
+    ship.current.rotation.set(Math.sin(t * 0.8) * 0.05, 0, Math.sin(t * 1.1) * 0.1)
+    ship.current.position.set(Math.sin(t * 0.35) * 0.35, 0.14 + Math.sin(t * 1.1 - 0.9) * 0.2, 0)
     waves.current.children.forEach((c, i) => {
-      const m = c.children[0]
-      m.rotation.z = Math.sin(t * 0.7 + i * 1.7) * 0.07
-      m.position.set(Math.sin(t * 0.55 + i) * 0.25, Math.cos(t * 0.7 + i * 1.7) * 0.14 - 0.1, 0)
+      const turn = (t / wavePeriod + i * 0.29) % 1, w = turn * Math.PI * 2, m = c.children[0]
+      // Rise, lean over, break, sink back.
+      m.position.set(Math.sin(w - 0.6) * 0.55, Math.sin(w) * 0.3 - 0.2, 0)
+      m.scale.set(1, 0.9 + Math.sin(w) * 0.16, 1)
+      breakers[i].uCurl.value = 0.12 + Math.sin(w - 1.1) * 0.34
+      breakers[i].uAge.value = ((turn - 0.34 + 1) % 1) * wavePeriod
     })
     whale.current.rotation.z = Math.sin(t * 0.8) * 0.12
-    whale.current.position.y = Math.sin(t * 0.6) * 0.3 - 0.1
+    whale.current.rotation.x = Math.max(0, Math.sin(t * 0.55)) * 0.7
+    whale.current.position.y = Math.sin(t * 0.55) * 0.75 - 0.3
   })
   return (
     <group ref={group}>
       <mesh geometry={geo.ball} material={mats.planet} receiveShadow />
-      {[geo.sp, geo.jp, geo.isles].map((g, i) => <mesh key={i} geometry={g} material={mats.paper} castShadow receiveShadow />)}
+      {[geo.sp, geo.jp, geo.isles].map((g, i) => <mesh key={i} geometry={g} material={mats.paper} customDepthMaterial={mats.shadow} castShadow receiveShadow />)}
+      {[geo.spBloom, geo.jpBloom, geo.spLeaf, geo.jpLeaf].map((g, i) => <mesh key={i} geometry={g} material={mats.tree} customDepthMaterial={mats.leafShadow} castShadow receiveShadow frustumCulled={false} />)}
+      {[geo.spBlade, geo.jpBlade].map((g, i) => <mesh key={i} geometry={g} material={mats.grass} receiveShadow frustumCulled={false} />)}
+      <Traffic cars={[geo.auto, geo.bus, geo.taxi]} material={mats.paper} />
+      <Strollers people={[geo.folk0, geo.folk1, geo.folk2, geo.folk3, geo.folk4]} material={mats.paper} />
       <group matrix={at.ship} matrixAutoUpdate={false}>
-        <group ref={ship}><mesh geometry={geo.ship} material={mats.paper} castShadow receiveShadow /></group>
+        <group ref={ship}><mesh geometry={geo.ship} material={mats.paper} castShadow receiveShadow /><Smoke /></group>
       </group>
       <group ref={waves}>
         {at.waves.map((m, i) => (
-          <group key={i} matrix={m} matrixAutoUpdate={false}><mesh geometry={geo.wave} material={mats.paper} castShadow receiveShadow /></group>
+          <group key={i} matrix={m} matrixAutoUpdate={false}>
+            <group><mesh geometry={geo.wave} material={breakers[i].mat} customDepthMaterial={breakers[i].shadow} castShadow receiveShadow /><Spray age={breakers[i].uAge} /></group>
+          </group>
         ))}
       </group>
       <group matrix={at.whale} matrixAutoUpdate={false}><group ref={whale}><mesh geometry={geo.whale} material={mats.paper} castShadow /></group></group>
+      <Train cars={[geo.tail, geo.car, geo.car, geo.car, geo.car, geo.nose]} material={mats.paper} />
     </group>
   )
+}
+
+/** Mist is solid along its upper edge and dissolves downwards. */
+function fade(g: THREE.BufferGeometry) {
+  const p = g.attributes.position, c = new Float32Array(p.count * 4)
+  for (let i = 0; i < p.count; i++) c.set([1, 1, 1, clamp(0.5 + p.getY(i) * 0.75, 0.12, 1)], i * 4)
+  return g.setAttribute('color', new THREE.BufferAttribute(c, 4))
 }
 
 /** Suyari-gasumi: the flat, round-ended mist bands of Japanese screens. */
@@ -208,7 +268,7 @@ function Mist() {
     }
     return Array.from({ length: 7 }, (_, i) => {
       const shapes = [bar(5 + r() * 3, 0.5, 0, 0), bar(3 + r() * 3, 0.5, 1.4 + r(), 0.49), bar(2.5 + r() * 2, 0.5, -1.2 - r(), -0.49)]
-      return { geo: new THREE.ShapeGeometry(shapes, 10), x: -20 + i * 6.6, y: R + 2.6 + r() * 6, z: -9 + (i % 3) * 2.2, v: 0.12 + r() * 0.16, turn: 5 + r() * 4, mat: new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }) }
+      return { geo: fade(new THREE.ShapeGeometry(shapes, 10)), x: -20 + i * 6.6, y: R + 2.6 + r() * 6, z: -9 + (i % 3) * 2.2, v: 0.12 + r() * 0.16, turn: 5 + r() * 4, mat: new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, vertexColors: true }) }
     })
   }, [])
   useFrame(({ size }) => {
@@ -225,32 +285,37 @@ function Mist() {
   return <group ref={ref}>{bands.map((b, i) => <mesh key={i} geometry={b.geo} material={b.mat} />)}</group>
 }
 
-/** Paper cranes that keep pace with the traveller and lean towards the cursor. */
+/** A few large origami cranes, folded with real creases. They glide more than they flap, and stay clear of the text. */
 function Cranes() {
   const ref = useRef<THREE.Group>(null!)
   const { body, wing, mats } = useMemo(() => {
-    const tri = (v: number[]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); return g }
-    const body = tri([
-      -0.12, 0, 0.13, 0.4, 0.1, 0, -0.12, 0.2, 0, -0.12, 0, -0.13, -0.12, 0.2, 0, 0.4, 0.1, 0, -0.12, 0, 0.13, -0.12, 0, -0.13, 0.4, 0.1, 0,
-      0.3, 0.05, 0.03, 0.95, 0.62, 0, 0.3, 0.14, -0.03, 0.95, 0.62, 0, 0.83, 0.55, 0.02, 1.16, 0.44, 0,
-      -0.1, 0.03, 0.04, -0.95, 0.6, 0, -0.1, 0.16, -0.04,
-    ])
-    const wing = tri([-0.2, 0, 0, 0.36, 0, 0, 0.16, 0.1, 0.62, -0.2, 0, 0, 0.16, 0.1, 0.62, -0.12, 0.1, 0.56, 0.16, 0.1, 0.62, -0.05, 0.02, 1.25, -0.12, 0.1, 0.56])
-    const mats = ['#fbfaf6', '#f3b3c0', '#fbfaf6', '#f7c84a', '#fbfaf6', '#c5dfea'].map((color) => new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, flatShading: true }))
+    const tri = (...v: number[][]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v.flat(), 3)); g.computeVertexNormals(); return g }
+    const back = [0, 0.24, 0], keel = [0, -0.06, 0], chest = [0.36, 0.08, 0], rump = [-0.36, 0.08, 0], l = [0, 0.05, 0.16], r = [0, 0.05, -0.16]
+    const n1 = [0.3, 0.1, 0.05], n2 = [0.3, 0.1, -0.05], bend = [0.86, 0.66, 0.045], bend2 = [0.86, 0.66, -0.045], crest = [0.84, 0.72, 0], nape = [0.26, 0.2, 0], beak = [1.12, 0.5, 0], jaw = [0.9, 0.54, 0.025], jaw2 = [0.9, 0.54, -0.025]
+    const t1 = [-0.3, 0.1, 0.05], t2 = [-0.3, 0.1, -0.05], tail = [-0.98, 0.72, 0], root = [-0.24, 0.2, 0]
+    const body = tri(back, l, chest, back, chest, r, back, rump, l, back, r, rump, keel, chest, l, keel, r, chest, keel, l, rump, keel, rump, r,
+      nape, n1, bend, nape, bend, crest, nape, crest, bend2, nape, bend2, n2, n1, n2, bend2, n1, bend2, bend, crest, bend, beak, crest, beak, bend2, bend, jaw, beak, jaw2, bend2, beak, jaw, jaw2, beak, bend, bend2, jaw2, bend, jaw2, jaw, root, tail, t1, root, t2, tail, t1, tail, t2)
+    // Wing in two panels with a crease along the leading third.
+    const a0 = [0.34, 0, 0], b0 = [0.06, 0.035, 0], c0 = [-0.32, 0, 0], a1 = [0.24, 0.03, 0.62], b1 = [0.02, 0.09, 0.66], c1 = [-0.26, 0.02, 0.56], tip = [-0.12, 0.02, 1.32]
+    const wing = tri(a0, a1, b0, b0, a1, b1, b0, b1, c0, c0, b1, c1, a1, tip, b1, b1, tip, c1)
+    const mats = ['#fdfbf6', '#fdfbf6', '#ee9fb0', '#f7c84a'].map((color) => new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, flatShading: true }))
     return { body, wing, mats }
   }, [])
-  useFrame((_, dt) => {
-    const t = shared.uTime.value + 4
+  useFrame(({ size }, dt) => {
+    const t = shared.uTime.value + 4, wide = size.width > size.height
     ref.current.children.forEach((c, i) => {
-      const o = i * 1.05
-      const x = 3.4 + Math.sin(t * 0.17 + o * 0.6) * 5.5 - (i % 3) * 1.5 + world.pointer.x * 2
-      const y = R + 6.3 + Math.sin(t * 0.4 + o * 2) * 0.5 + (i % 3) * 0.75 + world.pointer.y * 0.8
+      const o = i * 1.7, turn = t * 0.13 + i * (wide ? 1.571 : Math.PI)
+      const near = 1 / world.zoom, x = wide ? (6.2 + Math.sin(turn) * 4.4) * near + world.pointer.x : Math.sin(turn) * 3.4 * near
+      const y = R + (wide ? 4.6 : 2.9) * near + Math.sin(t * 0.33 + o * 2) * 0.12 + (wide ? [0, 2, 1, 3][i] * 1.15 : i * 0.8) * near + world.pointer.y * 0.6
       const dx = x - c.position.x
-      c.position.set(damp(c.position.x, x, 1.4, dt), damp(c.position.y, y, 1.4, dt), 2.5 - i * 1.1)
-      const dir = Math.cos(t * 0.17 + o * 0.6) >= 0 ? 0 : Math.PI
-      c.rotation.y = damp(c.rotation.y, dir + 0.35, 1.6, dt)
-      c.rotation.z = clamp(dx * 0.05, -0.2, 0.2)
-      const flap = Math.sin(t * (3.6 + (i % 3) * 0.5) + o) * 0.55 - 0.15
+      c.scale.setScalar((0.8 + (i % 2) * 0.14) * near ** 0.75)
+      c.visible = wide || i < 2
+      c.position.set(damp(c.position.x, x, 1.4, dt), damp(c.position.y, y, 1.4, dt), 2.2 - i * 1.4 * near)
+      c.rotation.y = damp(c.rotation.y, (Math.cos(turn) >= 0 ? 0 : Math.PI) + 0.45, 1.3, dt)
+      c.rotation.z = clamp(dx * 0.05, -0.2, 0.2) + Math.sin(t * 0.5 + o) * 0.06
+      c.rotation.x = Math.sin(t * 0.4 + o) * 0.12
+      // A few beats, then a glide.
+      const beat = THREE.MathUtils.smoothstep(Math.sin(t * 0.55 + o * 2.1), -0.2, 0.5), flap = -0.28 + Math.sin(t * 4.4 + o) * 0.5 * beat
       c.children[1].rotation.x = flap
       c.children[2].rotation.x = -flap
     })
@@ -258,99 +323,14 @@ function Cranes() {
   return (
     <group ref={ref}>
       {mats.map((m, i) => (
-        <group key={i} position={[4, R + 7, 0]} scale={0.62 + (i % 2) * 0.12}>
-          <mesh geometry={body} material={m} castShadow />
-          <mesh geometry={wing} material={m} position={[0, 0.12, 0.05]} castShadow />
-          <mesh geometry={wing} material={m} position={[0, 0.12, -0.05]} scale={[1, 1, -1]} castShadow />
+        <group key={i} position={[6, R + 7, 0]} scale={0.8 + (i % 2) * 0.14}>
+          <mesh geometry={body} material={m} />
+          <mesh geometry={wing} material={m} position={[0, 0.17, 0.03]} />
+          <mesh geometry={wing} material={m} position={[0, 0.17, -0.03]} scale={[1, 1, -1]} />
         </group>
       ))}
     </group>
   )
-}
-
-/** Ipê petals over São Paulo, sakura petals over Japan, blown by the cursor. */
-function Petals({ count = 120 }) {
-  const ref = useRef<THREE.InstancedMesh>(null!)
-  const { geo, mat, seeds, tones } = useMemo(() => {
-    const s = new THREE.Shape()
-    s.moveTo(0, -0.1).bezierCurveTo(0.1, -0.04, 0.09, 0.07, 0.025, 0.1).lineTo(0, 0.075).lineTo(-0.025, 0.1).bezierCurveTo(-0.09, 0.07, -0.1, -0.04, 0, -0.1)
-    const r = rng(77)
-    return {
-      geo: new THREE.ShapeGeometry(s, 5), mat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }),
-      seeds: Array.from({ length: count }, () => ({ x: r() * 30 - 15, y: r() * 11, z: r() * 13 - 3, s: 0.6 + r() * 0.8, v: 0.35 + r() * 0.5, p: r() * 6.28, drift: 0 })),
-      tones: ['#ffcf45', '#f3b3c0'].map((c) => new THREE.Color(c)),
-    }
-  }, [count])
-  const tmp = useMemo(() => new THREE.Object3D(), [])
-  const color = useMemo(() => new THREE.Color(), [])
-  useFrame((_, raw) => {
-    const dt = Math.min(raw, 0.05), t = shared.uTime.value
-    const near = (c: number) => Math.max(0, Math.cos(world.angle - c))
-    const jp = near(JP), sp = near(SP), amount = clamp(Math.max(jp, sp) * 1.6 - 0.2, 0, 1)
-    color.lerpColors(tones[0], tones[1], jp > sp ? 1 : 0)
-    mat.color.copy(color).multiplyScalar(lerp(1, 0.6, sky.night))
-    seeds.forEach((p, i) => {
-      p.drift += dt * world.gust * (0.6 + p.s)
-      const y = euclideanModulo(p.y - t * p.v, 11)
-      tmp.position.set(euclideanModulo(p.x + t * 0.45 + p.drift + Math.sin(t * p.v + p.p) * 0.6 + 15, 30) - 15, R - 0.5 + y, p.z)
-      tmp.rotation.set(t * p.v * 2 + p.p, t * p.v + p.p, t * 0.7)
-      tmp.scale.setScalar(i / count < amount ? p.s : 0)
-      tmp.updateMatrix()
-      ref.current.setMatrixAt(i, tmp.matrix)
-    })
-    ref.current.instanceMatrix.needsUpdate = true
-  })
-  return <instancedMesh ref={ref} args={[geo, mat, count]} frustumCulled={false} />
-}
-
-/** Hanabi: clicking the sky opens a firework by night and a flower of petals by day. */
-function Hanabi() {
-  const N = 130, POOL = 6
-  const ref = useRef<THREE.Points>(null!)
-  const next = useRef(0)
-  const { camera } = useThree()
-  const { geo, mat } = useMemo(() => {
-    const r = rng(12), n = N * POOL, dir = new Float32Array(n * 3), tint = new Float32Array(n)
-    for (let i = 0; i < n; i++) {
-      const u = r() * 2 - 1, a = r() * 6.283, q = Math.sqrt(1 - u * u), ring = i % 3 === 0 ? 0.55 : 1
-      dir.set([q * Math.cos(a) * ring, u * ring, q * Math.sin(a) * ring], i * 3)
-      tint[i] = i % 3 === 0 ? 1 : 0
-    }
-    const geo = new THREE.BufferGeometry()
-    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3))
-    geo.setAttribute('aDir', new THREE.BufferAttribute(dir, 3))
-    geo.setAttribute('aTint', new THREE.BufferAttribute(tint, 1))
-    geo.setAttribute('aSlot', new THREE.BufferAttribute(Float32Array.from({ length: n }, (_, i) => Math.floor(i / N)), 1))
-    const mat = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false,
-      uniforms: { uFrom: { value: Array.from({ length: POOL }, () => new THREE.Vector4(0, 0, 0, 9)) }, uDpr: { value: 1 }, uNight: shared.uNight },
-      vertexShader: /* glsl */ `
-        attribute vec3 aDir; attribute float aTint, aSlot; uniform vec4 uFrom[${POOL}]; uniform float uDpr, uNight; varying float vA; varying vec3 vC;
-        void main(){ vec4 f = uFrom[int(aSlot)]; float t = f.w, e = 1. - exp(-t * 2.6);
-          vec3 p = f.xyz + aDir * e * 2.5 + vec3(0., -.42 * t * t, 0.);
-          vA = smoothstep(2.1, .7, t) * step(.001, t);
-          float k = mod(aSlot, 3.);
-          vec3 a = k < 1. ? vec3(1., .72, .2) : k < 2. ? vec3(1., .45, .58) : vec3(.55, .82, 1.);
-          vC = mix(a, vec3(1., .96, .86), aTint) * mix(1., 1.7, uNight);
-          vec4 mv = viewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
-          gl_PointSize = uDpr * (150. / -mv.z) * mix(1., .4, smoothstep(.4, 2., t)) * (vA > 0. ? 1. : 0.); }`,
-      fragmentShader: `varying float vA; varying vec3 vC; void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(vC, vA);
-        #include <colorspace_fragment>
-      }`,
-    })
-    return { geo, mat }
-  }, [])
-  useFrame(({ gl }, dt) => {
-    const slots = mat.uniforms.uFrom.value as THREE.Vector4[]
-    mat.uniforms.uDpr.value = gl.getPixelRatio()
-    for (const s of slots) s.w += Math.min(dt, 0.05)
-    for (const b of world.bursts.splice(0)) {
-      const ray = new THREE.Vector3(b.x, b.y, 0.5).unproject(camera).sub(camera.position).normalize()
-      const p = camera.position.clone().addScaledVector(ray, -camera.position.z / ray.z)
-      slots[next.current++ % POOL].set(p.x, p.y, 0, 0.002)
-    }
-  })
-  return <points ref={ref} geometry={geo} material={mat} frustumCulled={false} />
 }
 
 /** Slow device: draw fewer pixels rather than fewer frames. Drops in steps and never climbs back, to avoid flicker. */
@@ -371,9 +351,38 @@ function Pace() {
   return null
 }
 
-export function Scene({ onReady }: { onReady: () => void }) {
+/** Lets the graphics driver build every shader in the background before the first frame, so the page stays responsive. */
+async function prepare(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera) {
+  // Same kind of target the effects draw to: shaders built for the screen itself would have to be built again.
+  const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }), depth = new THREE.Scene()
+  scene.traverse((o) => { if (o instanceof THREE.Mesh && o.customDepthMaterial) depth.add(new THREE.Mesh(o.geometry, o.customDepthMaterial)) })
+  gl.setRenderTarget(target)
+  const jobs = [gl.compileAsync(scene, camera), gl.compileAsync(depth, camera)]
+  gl.setRenderTarget(null)
+  await Promise.race([Promise.all(jobs), new Promise((done) => setTimeout(done, 5000))]).catch(() => {})
+  target.dispose()
+}
+
+export function Scene({ go, onPrepared, onReady }: { go: boolean; onPrepared: () => void; onReady: () => void }) {
+  const { gl, scene, camera } = useThree()
+  useEffect(() => { let on = true; prepare(gl, scene, camera).then(() => on && onPrepared()); return () => { on = false } }, [gl, scene, camera, onPrepared])
   const bloom = useRef<BloomEffect>(null!)
-  useEffect(() => { const id = requestAnimationFrame(() => requestAnimationFrame(onReady)); return () => cancelAnimationFrame(id) }, [onReady])
+  const ink = useMemo(() => new Ink(), [])
+  const small = useThree((s) => Math.min(s.size.width, s.size.height) < 600)
+  // The first frames can stall while the graphics card prepares the scene. Wait for a few smooth ones, so nobody misses the opening.
+  useEffect(() => {
+    if (!go) return
+    let id = 0, last = performance.now(), calm = 0
+    const start = last
+    const step = (now: number) => {
+      calm = now - last < 90 ? calm + 1 : 0
+      last = now
+      if (calm >= 4 || now - start > 6000) onReady()
+      else id = requestAnimationFrame(step)
+    }
+    id = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(id)
+  }, [go, onReady])
   useFrame(() => { if (bloom.current) bloom.current.intensity = sky.night * 0.75 })
   return (
     <>
@@ -383,9 +392,10 @@ export function Scene({ onReady }: { onReady: () => void }) {
       <Planet />
       <Mist />
       <Cranes />
-      <Petals />
+      <Petals count={small ? 130 : 300} />
       <Hanabi />
       <EffectComposer multisampling={4}>
+        <primitive object={ink} />
         <Bloom ref={bloom} mipmapBlur luminanceThreshold={0.72} luminanceSmoothing={0.2} intensity={0} radius={0.6} />
       </EffectComposer>
     </>

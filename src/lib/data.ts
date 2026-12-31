@@ -44,6 +44,7 @@ export type Db = {
     source: string; updated: string; items: string[]; rules: string[]; hours: string; models: Link[]
     apc: { form: string; email: string; source: string; limit: string; areas: string[]; who: string; not: string }
   }
+  sites: { title: string; items: (Link & { kanji: string; detail: string })[] }[]
   footer: { links: Link[]; social: Link[] }
 }
 

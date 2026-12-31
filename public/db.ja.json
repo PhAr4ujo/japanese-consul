@@ -644,6 +644,32 @@
       "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_18_shucchou_service_tupa_bastos.html"
     }
   ],
+  "sites": [
+    { "title": "渡航と安全", "items": [
+      {"kanji": "入国", "title": "Visit Japan Web", "detail": "入国審査と税関申告をオンラインで", "href": "https://vjw-lp.digital.go.jp/"},
+      {"kanji": "旅", "title": "たびレジ", "detail": "旅先の安全情報をメールで受け取る", "href": "https://www.ezairyu.mofa.go.jp/tabireg/index.html"},
+      {"kanji": "安全", "title": "海外安全ホームページ", "detail": "国・地域別の危険情報", "href": "https://www.anzen.mofa.go.jp/"},
+      {"kanji": "査証", "title": "査証オンライン申請", "detail": "外国籍の方の短期滞在ビザ", "href": "https://www.mofa.go.jp/mofaj/toko/visa/tanki/visaonline.html"}
+    ] },
+    { "title": "暮らしと手続き", "items": [
+      {"kanji": "在留", "title": "在留届", "detail": "3か月以上滞在する方の届出", "href": "https://www.ezairyu.mofa.go.jp/RRnet/"},
+      {"kanji": "旅券", "title": "旅券手数料の改定", "detail": "新しい手数料のご案内", "href": "https://www.mofa.go.jp/mofaj/ca/pss/pagew_000001_02493.html"},
+      {"kanji": "年金", "title": "日本年金機構", "detail": "年金の手続きと相談", "href": "https://www.nenkin.go.jp/index.html"},
+      {"kanji": "仕事", "title": "高度外国人材ポータル", "detail": "外国人材の採用と就職（ジェトロ）", "href": "https://www.jetro.go.jp/hrportal/"}
+    ] },
+    { "title": "学ぶ", "items": [
+      {"kanji": "留学", "title": "日本留学情報サイト", "detail": "学校、試験、奨学金の公式情報", "href": "https://www.studyinjapan.go.jp/ja/"},
+      {"kanji": "港", "title": "みなと", "detail": "国際交流基金の日本語オンライン講座", "href": "https://minato-jf.jp/"},
+      {"kanji": "交流", "title": "JETプログラム", "detail": "外国青年を日本の学校や自治体へ", "href": "https://jetprogramme.org/ja/"},
+      {"kanji": "仲間", "title": "RYUGAKU", "detail": "留学希望者向けのFacebookページ", "href": "https://www.facebook.com/estudenojapao/"}
+    ] },
+    { "title": "文化とニュース", "items": [
+      {"kanji": "館", "title": "ジャパン・ハウス サンパウロ", "detail": "パウリスタ大通りの展示と催し", "href": "https://www.japanhousesp.com.br/ja/"},
+      {"kanji": "日本博", "title": "日本博", "detail": "日本の美を紹介する文化事業", "href": "https://japanculturalexpo.bunka.go.jp/"},
+      {"kanji": "報道", "title": "NHKワールド JAPAN", "detail": "日本のニュースを多言語で", "href": "https://www3.nhk.or.jp/nhkworld/"},
+      {"kanji": "雑誌", "title": "にぽにか", "detail": "日本の今を伝えるグラフ誌", "href": "https://web-japan.org/niponica/index_ja.html"}
+    ] }
+  ],
   "footer": {
     "links": [
       {

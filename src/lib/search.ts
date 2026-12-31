@@ -17,6 +17,7 @@ export function buildIndex(db: Db): Hit[] {
     ...db.scholarships.map((s) => hit(t(`Bolsa: ${s.title}`, `留学：${s.title}`), t("Bolsas de estudo", "国費留学"), s.href, s.detail)),
     hit(t("Agendar atendimento", "来館予約"), t("Visita ao consulado", "総領事館のご案内"), db.office.bookingHref, t("horario marcar hora agendamento", "よやく 窓口")),
     hit(t("Endereço e horários", "所在地・開館時間"), t("Visita ao consulado", "総領事館のご案内"), '/#visita', t("mapa telefone contato email metro paulista feriado", "地図 電話 メール 地下鉄 休館日 じゅうしょ アクセス")),
+    ...db.sites.flatMap((g) => g.items.map((s) => hit(s.title, t("Sites recomendados", "おすすめのサイト"), s.href, `${s.kanji} ${s.detail}`))),
     ...[...db.bulletins, ...db.news].map((n) => hit(n.title, t("Notícias", "新着情報"), n.href)),
   ].filter((h) => !seen.has(h.title) && seen.add(h.title))
 }
