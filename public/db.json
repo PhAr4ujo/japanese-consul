@@ -542,72 +542,197 @@
   ],
   "news": [
     {
+      "slug": "shizuoka",
       "date": "2026-12-01",
       "title": "Visita da Cônsul-Geral Suzuki à província de Shizuoka",
       "place": "Hamamatsu e Shizuoka",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101134157.jpg",
       "ratio": 1.5,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_12_01_cg_visita_provincia_shizuoka.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_12_01_cg_visita_provincia_shizuoka.html",
+      "lead": "Em viagem ao Japão, a Cônsul-Geral passou por Hamamatsu e Shizuoka, região onde vivem muitos brasileiros.",
+      "body": [
+        "Nos dias 30 de novembro e 1º de dezembro, ela conversou com o governador da província, o prefeito de Hamamatsu e a cônsul-geral do Brasil na cidade sobre como aproximar mais os dois países.",
+        "Também ouviu líderes nikkeis que apoiam brasileiros no Japão. Em Hamamatsu, assistiu a aulas no Colégio Mundo de Alegria e conheceu uma creche multicultural e um centro para pessoas com deficiência."
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134138.png", "caption": "Colégio Mundo de Alegria, em Hamamatsu"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134134.png", "caption": "Encontro com o prefeito de Hamamatsu"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134137.png", "caption": "Representantes de grupos de apoio a brasileiros"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134139.png", "caption": "Visita à empresa Shin-Ei"}
+      ]
     },
     {
+      "slug": "botucatu",
       "date": "2026-11-11",
       "title": "Visita da Cônsul-Geral Suzuki a Botucatu",
       "place": "Botucatu",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101131782.jpg",
       "ratio": 1.333,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_11_cg_visita_botucatu.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_11_cg_visita_botucatu.html",
+      "lead": "A visita marcou a Semana da Cultura Japonesa, criada pelo município em 2025.",
+      "body": [
+        "No dia 11 de novembro, a Cônsul-Geral se reuniu com a associação japonesa da cidade e conversou com estudantes da UNESP que moram no alojamento mantido por ela.",
+        "O roteiro incluiu a exposição da Semana na Pinacoteca, uma sessão solene na Câmara Municipal e um encontro com o prefeito sobre a contribuição da comunidade nikkei."
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101131777.png", "caption": "Exposição na Pinacoteca"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101131778.png", "caption": "Peças da Semana da Cultura Japonesa"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101131779.png", "caption": "Sessão solene na Câmara Municipal"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101131780.png", "caption": "Participantes da sessão"}
+      ]
     },
     {
+      "slug": "okinawa-vila-carrao",
       "date": "2026-11-08",
       "title": "Associação Okinawa de Vila Carrão completa 70 anos",
       "place": "São Paulo",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101118669.jpg",
       "ratio": 1.333,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_8_cg_70_anos_associacao_okinawa_vcarrao.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_8_cg_70_anos_associacao_okinawa_vcarrao.html",
+      "lead": "Fundada por 27 famílias em 1956, a associação mantém viva a cultura de Okinawa na zona leste de São Paulo.",
+      "body": [
+        "A festa de 70 anos aconteceu em 8 de novembro, na Vila Carrão. A Cônsul-Geral agradeceu o trabalho da entidade, que organiza o conhecido Festival de Okinawa.",
+        "Na cerimônia, a associação recebeu um diploma de honra ao mérito por aproximar brasileiros e japoneses."
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101118666.png", "caption": "Discurso da Cônsul-Geral na cerimônia"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101118667.png", "caption": "O diploma recebido pela associação"}
+      ]
     },
     {
+      "slug": "dourados",
       "date": "2026-11-05",
       "title": "Visita da Cônsul-Geral Suzuki a Dourados",
       "place": "Dourados",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101116787.jpeg",
       "ratio": 1.333,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_5_cg_dourados.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_5_cg_dourados.html",
+      "lead": "Foi a primeira visita da Cônsul-Geral à cidade sul-mato-grossense, entre 5 e 7 de novembro.",
+      "body": [
+        "Ela esteve com o prefeito e participou da abertura de duas festas: o 19º Bunkyo Rural e o 23º Japão Fest de Dourados.",
+        "A agenda passou ainda por associações nipo-brasileiras, escolas de japonês, a colônia Matsubara, uma fábrica da JBS e o monumento aos 70 anos da imigração de Wakayama."
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101116769.png", "caption": "Cerimônia de abertura em Dourados"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101116771.png", "caption": "Visita a um monumento da imigração"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101116770.png", "caption": "Visita a uma escola de japonês"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101116772.png", "caption": "Encontro com a comunidade nikkei"}
+      ]
     },
     {
+      "slug": "registro-tooro-nagashi",
       "date": "2026-11-02",
       "title": "Visita à cidade de Registro no Tooro Nagashi",
       "place": "Registro",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101119622.jpeg",
       "ratio": 1.776,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_2_cg_visita_registro_72_tooronagashi.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_2_cg_visita_registro_72_tooronagashi.html",
+      "lead": "Cerca de 2 mil lanternas desceram o rio na 72ª edição do Tooro Nagashi, a festa que lembra os antepassados.",
+      "body": [
+        "A Cônsul-Geral esteve em Registro no Dia de Finados, 2 de novembro. Os primeiros imigrantes japoneses chegaram à cidade em 1913 e fizeram dela uma terra de chá.",
+        "Antes da festa, ela visitou associações, o memorial da imigração, o templo budista e dois produtores que hoje têm marcas próprias de chá japonês.",
+        "Os prédios da época, como o Casarão do Porto (KKKK) e a antiga Residência Amaya, são patrimônio histórico nacional."
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101119545.png", "caption": "Folhas de chá"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101119542.png", "caption": "Torii em Registro", "ratio": 0.8},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101119549.png", "caption": "Cerimônia de purificação das águas"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101119552.png", "caption": "Vila Cultural do Tooro Nagashi"}
+      ]
     },
     {
+      "slug": "kumano-kodo",
       "date": "2026-10-18",
       "title": "Kumano Kodo apresentado na Japan House São Paulo",
       "place": "São Paulo",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101104764.jpg",
       "ratio": 1.333,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_10_18_cg_kumanokodo_jhsp.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_10_18_cg_kumanokodo_jhsp.html",
+      "lead": "A antiga rota de peregrinação ganhou um dia de música, produtos típicos e histórias na Avenida Paulista.",
+      "body": [
+        "O Kumano Kodo cruza as províncias de Wakayama, Mie e Nara e é Patrimônio Mundial da UNESCO desde 2004. As associações das três províncias organizaram o evento de 18 de outubro com o consulado e a Japan House.",
+        "O público viu apresentações de taiko e ouviu um kataribe, guia que conta as tradições do caminho, vindo do Japão. A Cônsul-Geral falou sobre turismo sustentável e preservação."
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101104736.png", "caption": "Palestra sobre o Kumano Kodo"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101104737.png", "caption": "Público na Japan House São Paulo"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101104738.png", "caption": "Imagens da rota de peregrinação"}
+      ],
+      "links": [
+        {"title": "Assistir ao evento, vídeo 1", "href": "https://www.youtube.com/watch?v=qQ_JEumPL9s"},
+        {"title": "Assistir ao evento, vídeo 2", "href": "https://www.youtube.com/watch?v=zZqZPiO7prI"}
+      ]
     },
     {
+      "slug": "ibaraki",
       "date": "2026-10-17",
       "title": "Negócios de cocriação e aniversário do Ibaraki Kenjinkai",
       "place": "São Paulo",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101108619.jpg",
       "ratio": 1.333,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_10_17_cg_evento_ibaraki.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_10_17_cg_evento_ibaraki.html",
+      "lead": "Dois dias de encontros uniram empresas, governo e a comunidade de Ibaraki no Brasil.",
+      "body": [
+        "Em 17 de outubro, empresas dos dois países mostraram ideias de produtos e negócios feitos em parceria. O governador de Ibaraki, Kazuhiko Oigawa, veio a São Paulo para o evento.",
+        "No dia seguinte, a festa foi dupla: 110 anos da imigração de Ibaraki e 65 anos da associação da província. A Cônsul-Geral destacou as bolsas de estudo e a divulgação de produtos da região."
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101107024.jpg", "caption": "Evento de negócios de Ibaraki", "ratio": 0.667},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101107017.jpg", "caption": "Celebração com o Ibaraki Kenjinkai"}
+      ]
     }
   ],
   "bulletins": [
     {
+      "slug": "feriados-janeiro",
       "date": "2026-12-23",
       "title": "Feriado do consulado em janeiro de 2027",
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_23_12_feriado_janeiro.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_23_12_feriado_janeiro.html",
+      "lead": "O consulado não abre em três dias de janeiro.",
+      "body": [
+        "Se você tem um prazo em janeiro, conte com esses dias a menos e agende antes."
+      ],
+      "list": [
+        "1º de janeiro, sexta-feira: Ano-Novo",
+        "11 de janeiro, segunda-feira: Dia da Maioridade, feriado japonês",
+        "25 de janeiro, segunda-feira: aniversário de São Paulo"
+      ],
+      "photos": []
     },
     {
+      "slug": "manutencao-passaporte",
+      "date": "2026-12-09",
+      "title": "Pausa no pedido online do passaporte japonês em janeiro",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_12_09_ryoken_maintenance_00001.html",
+      "lead": "O sistema de pedido online do passaporte japonês para em dois fins de semana de janeiro.",
+      "body": [
+        "Nos dias 8 e 15, o guichê também não consegue consultar o koseki eletrônico. Se o seu pedido for urgente, leve o koseki em papel.",
+        "Os horários são de São Paulo."
+      ],
+      "list": [
+        "De sexta, 8 de janeiro, às 6h, até domingo, 10, ao meio-dia",
+        "De sexta, 15 de janeiro, às 6h, até domingo, 17, ao meio-dia"
+      ],
+      "photos": [],
+      "links": [
+        {"title": "Montar minha lista para o passaporte", "href": "/passaporte"}
+      ]
+    },
+    {
+      "slug": "discover-japan-flavors",
       "date": "2026-11-30",
       "title": "Evento de produtos regionais “Discover Japan Flavors”",
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_30_cga_discover_japan_flavors.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_30_cga_discover_japan_flavors.html",
+      "lead": "Sabores de várias regiões do Japão foram servidos na residência oficial da Cônsul-Geral.",
+      "body": [
+        "A degustação de 30 de novembro apresentou produtos regionais escolhidos no Japão e abriu portas para novos negócios no Brasil.",
+        "O consulado organizou o evento com a federação japonesa das associações de comércio e indústria."
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134249.png", "caption": "Frutas esculpidas na abertura"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134247.png", "caption": "Degustação na residência oficial"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134248.png", "caption": "Produtos regionais do Japão"}
+      ]
     },
     {
       "date": "2026-11-25",
@@ -615,14 +740,34 @@
       "href": "/bolsas#jet"
     },
     {
+      "slug": "tupa-bastos",
       "date": "2026-11-18",
       "title": "Atendimento consular itinerante em Tupã e Bastos",
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/ptnot_11_18_shucchou_service_tupa_bastos.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/ptnot_11_18_shucchou_service_tupa_bastos.html",
+      "lead": "O consulado foi até Tupã e Bastos para atender quem mora longe da capital.",
+      "body": [
+        "Nos dias 29 e 30 de outubro, a equipe recebeu atualizações do koseki, o registro de família japonês, e tirou dúvidas nas associações nikkeis das duas cidades.",
+        "As visitas ao interior acontecem algumas vezes por ano. Quem mora perto pode aproveitar a próxima."
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101121434.jpg", "caption": "Atendimento itinerante"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101121435.jpg", "caption": "Consulta sobre registro de família"}
+      ],
+      "links": [
+        {"title": "Ver documentos dos registros de família", "href": "/registros"}
+      ]
     },
     {
+      "slug": "comenda-outono",
       "date": "2026-11-03",
-      "title": "Condecorados com a Comenda do Outono do 8º ano da Era Reiwa",
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_3_reiwa_8_divulgacao_condecorado_sp_comenda.html"
+      "title": "Condecoração do Outono do 8º ano da Era Reiwa",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_pt/not_11_3_reiwa_8_divulgacao_condecorado_sp_comenda.html",
+      "lead": "Erina Kiyomi Takebe, que trabalhou por mais de 30 anos no consulado, recebeu a Ordem do Tesouro Sagrado, Raios de Ouro e Prata.",
+      "body": [
+        "O governo japonês anunciou as condecorações de outono em 3 de novembro. Takebe entrou no consulado em 1989 e foi secretária dos cônsules-gerais de 1990 até se aposentar, em 2022.",
+        "Como voluntária, presidiu a associação da província de Ishikawa no Brasil e ajudou a organizar doações e um concerto beneficente após o terremoto de Noto, em 2024."
+      ],
+      "photos": []
     }
   ],
   "sites": [

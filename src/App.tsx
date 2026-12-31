@@ -20,12 +20,13 @@ import { Passport } from './pages/Passport'
 import { Records } from './pages/Records'
 import { Grants } from './pages/Grants'
 import { Culture } from './pages/Culture'
+import { NewsList, StoryPage } from './pages/News'
 
 // Start downloading and modelling the planet right away, not after the text is on screen.
 const worldChunk = import('./world/WorldCanvas')
 const WorldCanvas = lazy(() => worldChunk)
 
-const pages: Record<string, (p: { db: Db }) => React.ReactNode> = { '/visto': Visa, '/passaporte': Passport, '/registros': Records, '/bolsas': Grants, '/cultura': Culture }
+const pages: Record<string, (p: { db: Db }) => React.ReactNode> = { '/visto': Visa, '/passaporte': Passport, '/registros': Records, '/bolsas': Grants, '/cultura': Culture, '/noticias': NewsList }
 
 function Home({ db }: { db: Db }) {
   return (
@@ -45,7 +46,7 @@ function Home({ db }: { db: Db }) {
 
 function Page({ db }: { db: Db }) {
   const { path, lang } = usePlace()
-  const Current = pages[path] ?? Home
+  const Current = pages[path] ?? (path.startsWith('/noticias/') ? StoryPage : Home)
   const [sky, setSky] = useState(true)
   const [over, setOver] = useState(true)
   const hourAt = (angle: number) => (((localTime('sp').hour + (angle / Math.PI) * 12) % 24) + 24) % 24

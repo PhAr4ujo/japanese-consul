@@ -1,18 +1,10 @@
 import { t } from '../lib/router'
-import { useRef, useState, type FocusEvent } from 'react'
-import type { Db, News } from '../lib/data'
+import { useRef, type FocusEvent } from 'react'
+import { storyHref, type Db } from '../lib/data'
 import { A } from '../ui/A'
+import { Photo } from '../ui/Photo'
 import { formatDate } from '../lib/time'
 import { ScrollTrigger, gsap, scrollTo, useGSAP } from '../lib/motion'
-
-function Photo({ n }: { n: News }) {
-  const [failed, setFailed] = useState(false)
-  return (
-    <span className="photo" style={{ aspectRatio: n.ratio }} data-failed={failed}>
-      {!failed && <img src={n.image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />}
-    </span>
-  )
-}
 
 /** News on a painted handscroll: scrolling down unrolls it sideways. Touch screens simply swipe. */
 export function Emaki({ db }: { db: Db }) {
@@ -57,17 +49,18 @@ export function Emaki({ db }: { db: Db }) {
             <p>{t("Encontros entre o consulado e as comunidades do interior, da capital e do Japão.", "管轄地域の各地と日本を結ぶ、総領事館の活動をお伝えします。")}</p>
           </div>
           {db.news.map((n) => (
-            <a key={n.href} className="story" href={n.href} target="_blank" rel="noopener">
-              <Photo n={n} />
+            <A key={n.slug} className="story" href={storyHref(n)}>
+              <Photo src={n.image} ratio={n.ratio} />
               <time dateTime={n.date}>{formatDate(n.date, { day: 'numeric', month: 'long' })}{t(', ', '　')}{n.place}</time>
               <h3>{n.title}</h3>
-            </a>
+            </A>
           ))}
           <div className="bulletins">
             <h3>{t("Comunicados", "お知らせ")}</h3>
             <ul>{db.bulletins.map((b) => (
-              <li key={b.href}><time dateTime={b.date}>{formatDate(b.date, { day: 'numeric', month: 'short' })}</time><A href={b.href}>{b.title}</A></li>
+              <li key={b.href}><time dateTime={b.date}>{formatDate(b.date, { day: 'numeric', month: 'short' })}</time><A href={storyHref(b)}>{b.title}</A></li>
             ))}</ul>
+            <p><A className="btn" href="/noticias">{t("Ver todas as notícias", "すべてのお知らせ")}</A></p>
           </div>
         </div>
       </div>

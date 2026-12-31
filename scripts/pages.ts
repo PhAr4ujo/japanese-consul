@@ -3,15 +3,23 @@ import { pageTitle, pages, type Lang } from '../src/lib/meta.ts'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
+type Story = { slug?: string; title: string; lead: string }
+const stories = (out: string, file: string): Record<string, Story> => {
+  const db = JSON.parse(readFileSync(`${out}/${file}`, 'utf8')) as { news: Story[]; bulletins: Story[] }
+  return Object.fromEntries([...db.news, ...db.bulletins].filter((n) => n.slug).map((n) => [`/noticias/${n.slug}`, n]))
+}
+
 /** One HTML file per page and language, so links open on any static host and previews show the right page. */
 export function writePages(out: string, site = '') {
   const base = readFileSync(`${out}/index.html`, 'utf8'), assets = readdirSync(`${out}/assets`)
   const preload = [/^kaisei-tokumin-latin-700.*woff2$/, /^zen-kaku-gothic-new-latin-400.*woff2$/].flatMap((r) => assets.filter((a) => r.test(a)))
     .map((a) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${a}">`)
   const url = (path: string, lang: Lang) => `${site}${lang === 'ja' ? '/ja' : ''}${path === '/' ? '/' : `${path}/`}`
+  const news = { pt: stories(out, 'db.json'), ja: stories(out, 'db.ja.json') }
   const html = (path: string, lang: Lang) => {
-    const title = esc(pageTitle(path, lang)), description = esc(pages[path][lang].description)
-    const image = `${site}/share/${lang}-${pages[path].share}.jpg?v=2` // raise v when the pictures change: apps keep old ones by address
+    const story = news[lang][path]
+    const title = esc(pageTitle(path, lang, story?.title)), description = esc(story ? `${story.lead}${lang === 'ja' ? '非公式のデザイン案です。' : ' Conceito não oficial.'}` : pages[path][lang].description)
+    const image = `${site}/share/${lang}-${pages[story ? '/noticias' : path].share}.jpg?v=2` // raise v when the pictures change: apps keep old ones by address
     const head = [
       ...(lang === 'pt' ? preload : []),
       `<meta property="og:type" content="website">`, `<meta property="og:locale" content="${lang === 'ja' ? 'ja_JP' : 'pt_BR'}">`,
@@ -26,7 +34,7 @@ export function writePages(out: string, site = '') {
       .replace(/(<meta name="description" content=")[^"]*/, `$1${description}`)
       .replace('</head>', `  ${head}\n  </head>`)
   }
-  for (const lang of ['pt', 'ja'] as const) for (const path of Object.keys(pages)) {
+  for (const lang of ['pt', 'ja'] as const) for (const path of [...Object.keys(pages), ...Object.keys(news[lang])]) {
     const dir = `${out}${lang === 'ja' ? '/ja' : ''}${path === '/' ? '' : path}`
     mkdirSync(dir, { recursive: true })
     writeFileSync(`${dir}/index.html`, html(path, lang))

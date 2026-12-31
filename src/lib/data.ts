@@ -15,7 +15,14 @@ export type Grant = {
   id: string; name: string; ja: string; duration: string; monthly: string; needs: string[]; note: string; official: string
   window: { from: [number, number]; to: [number, number]; label: string; forecast: boolean }
 }
-export type News = { date: string; title: string; place: string; image: string; ratio: number; href: string }
+/** A page of ours under /noticias. href is the official original. */
+export type Story = {
+  slug: string; date: string; title: string; href: string; place?: string; image?: string; ratio?: number
+  lead: string; body: string[]; list?: string[]; photos: { src: string; caption: string; ratio?: number }[]; links?: Link[]
+}
+export type News = Story & { place: string; image: string; ratio: number }
+/** Some notices only point to one of our guides. */
+export type Notice = Story | { slug?: undefined; date: string; title: string; href: string }
 export type Db = {
   meta: { source: string; capturedAt: string; notice: string }
   office: {
@@ -30,7 +37,7 @@ export type Db = {
   scholarships: { id: string; title: string; audience: string; detail: string; href: string }[]
   audiences: { id: string; label: string }[]
   news: News[]
-  bulletins: { date: string; title: string; href: string }[]
+  bulletins: Notice[]
   visa: {
     short: Link[]; work: Link[]; study: Link[]; holiday: Link[]; yonsei: Link[]; forms: Link[]
     family: { title: string; plain: string | null; certified: string }[]
@@ -47,6 +54,10 @@ export type Db = {
   sites: { title: string; items: (Link & { kanji: string; detail: string })[] }[]
   footer: { links: Link[]; social: Link[] }
 }
+
+export const storyHref = (n: Notice) => (n.slug ? `/noticias/${n.slug}` : n.href)
+/** News and notices together, newest first. */
+export const allNews = (db: Db): Notice[] => [...db.news, ...db.bulletins].sort((a, b) => b.date.localeCompare(a.date))
 
 /** The only place that knows where data comes from. Point it at a real API later. */
 const files = { pt: 'db.json', ja: 'db.ja.json' }

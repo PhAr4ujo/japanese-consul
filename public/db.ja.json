@@ -566,82 +566,227 @@
   ],
   "news": [
     {
+      "slug": "shizuoka",
       "date": "2026-12-01",
       "title": "鈴木総領事の静岡県（浜松市、静岡市）訪問",
       "place": "浜松・静岡",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101134157.jpg",
       "ratio": 1.5,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_12_01_cg_visita_provincia_shizuoka.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_12_01_cg_visita_provincia_shizuoka.html",
+      "lead": "一時帰国中の総領事が、ブラジル人が多く暮らす静岡県を訪ねました。",
+      "body": [
+        "11月30日と12月1日の2日間、県知事、浜松市長、在浜松ブラジル総領事と会い、日伯関係をさらに強めるための意見を交わしました。",
+        "在日ブラジル人を支える団体の代表からも話を聞きました。浜松市ではムンド・デ・アレグリア校の授業を見学し、多文化共生保育園と障害者の就労支援施設も訪れました。"
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134138.png", "caption": "浜松市のムンド・デ・アレグリア校"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134134.png", "caption": "浜松市長との面会"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134137.png", "caption": "在日ブラジル人支援団体の代表者"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134139.png", "caption": "伸栄総合サービスを訪問"}
+      ]
     },
     {
+      "slug": "botucatu",
       "date": "2026-11-11",
       "title": "鈴木総領事のボトゥカトゥ市訪問",
       "place": "ボトゥカトゥ",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101131782.jpg",
       "ratio": 1.333,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_11_cg_visita_botucatu.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_11_cg_visita_botucatu.html",
+      "lead": "昨年制定された「日本文化週間」に合わせた訪問です。",
+      "body": [
+        "11月11日、総領事は日本文化協会の会長や会員と懇談し、協会の学生寮で暮らすサンパウロ州立大学の学生とも話しました。",
+        "続いてピナコテカの展示を見学し、市議会の特別式典に出席しました。市長とは、日系社会の貢献と今後の連携について意見を交わしました。"
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101131777.png", "caption": "ピナコテカでの展示"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101131778.png", "caption": "「日本文化週間」の展示品"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101131779.png", "caption": "市議会での特別式典"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101131780.png", "caption": "式典の参加者"}
+      ]
     },
     {
+      "slug": "okinawa-vila-carrao",
       "date": "2026-11-08",
       "title": "ビラカロン沖縄県人会創立70周年記念式典",
       "place": "サンパウロ",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101118669.jpg",
       "ratio": 1.333,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_8_cg_70_anos_associacao_okinawa_vcarrao.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_8_cg_70_anos_associacao_okinawa_vcarrao.html",
+      "lead": "1956年に27家族で始まった県人会が、創立70周年を迎えました。",
+      "body": [
+        "記念式典は11月8日、サンパウロ市のビラカロン地区で開かれました。総領事は、「沖縄祭り」などを通じて沖縄の文化を伝えてきた活動に感謝を述べました。",
+        "日伯の友好に尽くした功績に対し、在外公館長表彰状が贈られました。"
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101118666.png", "caption": "式典での総領事の挨拶"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101118667.png", "caption": "協会に贈られた表彰状"}
+      ]
     },
     {
+      "slug": "dourados",
       "date": "2026-11-05",
       "title": "鈴木総領事のドウラードス訪問",
       "place": "ドウラードス",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101116787.jpeg",
       "ratio": 1.333,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_5_cg_dourados.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_5_cg_dourados.html",
+      "lead": "総領事が11月5日から7日まで、マット・グロッソ・ド・スール州のドウラードス市を初めて訪れました。",
+      "body": [
+        "市長と会談したほか、第19回Bunkyo Ruralと第23回ドウラードス日本祭りの開会式に出席しました。",
+        "日系団体や日本語学校、松原移住地、JBSの工場、和歌山県人の移住70周年記念碑も訪ねました。"
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101116769.png", "caption": "ドウラードスでの開会式"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101116771.png", "caption": "移住の記念碑を訪問"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101116770.png", "caption": "日本語学校を訪問"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101116772.png", "caption": "日系社会の皆さんと"}
+      ]
     },
     {
+      "slug": "registro-tooro-nagashi",
       "date": "2026-11-02",
       "title": "鈴木総領事のレジストロ市訪問",
       "place": "レジストロ",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101119622.jpeg",
       "ratio": 1.776,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_2_cg_visita_registro_72_tooronagashi.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_2_cg_visita_registro_72_tooronagashi.html",
+      "lead": "先祖をしのぶ第72回灯篭流しで、約2000基の灯篭が川を下りました。",
+      "body": [
+        "総領事は11月2日にレジストロ市を訪れました。1913年に日本人の入植が始まり、お茶の産地として発展した町です。",
+        "灯篭流しに先立ち、日系団体、移民資料館、本派本願寺、そして独自の日本茶ブランドを持つ二つの茶園を訪ねました。",
+        "旧KKKKビルや旧天谷邸など、当時の建物は国の史跡に指定されています。"
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101119545.png", "caption": "茶の若葉"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101119542.png", "caption": "レジストロの鳥居", "ratio": 0.8},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101119549.png", "caption": "川の浄化儀式"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101119552.png", "caption": "灯篭流しの会場"}
+      ]
     },
     {
+      "slug": "kumano-kodo",
       "date": "2026-10-18",
       "title": "ジャパン・ハウスで熊野古道を紹介",
       "place": "サンパウロ",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101104764.jpg",
       "ratio": 1.333,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_10_18_cg_kumanokodo_jhsp.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_10_18_cg_kumanokodo_jhsp.html",
+      "lead": "いにしえの巡礼路の魅力を、音楽と特産品と語りで紹介しました。",
+      "body": [
+        "熊野古道は和歌山、三重、奈良の3県にまたがり、2004年に世界遺産に登録されました。10月18日の催しは、3県の県人会と総領事館、ジャパン・ハウスの共催です。",
+        "和太鼓の演奏のほか、日本から招いた「語り部」が古道の物語を伝えました。総領事は、持続可能な観光と文化遺産の継承の大切さを述べました。"
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101104736.png", "caption": "熊野古道の講演"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101104737.png", "caption": "ジャパン・ハウスの来場者"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101104738.png", "caption": "巡礼路の写真展示"}
+      ],
+      "links": [
+        {"title": "動画を見る（1）", "href": "https://www.youtube.com/watch?v=qQ_JEumPL9s"},
+        {"title": "動画を見る（2）", "href": "https://www.youtube.com/watch?v=zZqZPiO7prI"}
+      ]
     },
     {
+      "slug": "ibaraki",
       "date": "2026-10-17",
       "title": "茨城県の共創型ビジネスイベントと県人会記念式典",
       "place": "サンパウロ",
       "image": "https://www.sp.br.emb-japan.go.jp/files/101108619.jpg",
       "ratio": 1.333,
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_10_17_cg_evento_ibaraki.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_10_17_cg_evento_ibaraki.html",
+      "lead": "茨城県とブラジルの企業、行政、県人会が2日間にわたり集いました。",
+      "body": [
+        "10月17日のビジネスイベントでは、両国の企業が「共創」をテーマに新しい商品や事業の案を紹介しました。大井川和彦知事も来伯しました。",
+        "翌18日は、県人の渡伯110周年と県人会創立65周年の記念式典が開かれました。総領事は県費留学や県産品の紹介などの取り組みに触れ、交流の広がりに期待を示しました。"
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101107024.jpg", "caption": "茨城県の共創型ビジネスイベント", "ratio": 0.667},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101107017.jpg", "caption": "茨城県人会の祝賀"}
+      ]
     }
   ],
   "bulletins": [
     {
+      "slug": "feriados-janeiro",
       "date": "2026-12-23",
       "title": "2027年1月の休館日のお知らせ",
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_23_12_feriado_janeiro.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_23_12_feriado_janeiro.html",
+      "lead": "1月は次の3日間が休館です。",
+      "body": [
+        "期限のある手続きは、休館日を考えて早めにご予約ください。"
+      ],
+      "list": [
+        "1月1日（金）元日",
+        "1月11日（月）成人の日",
+        "1月25日（月）サンパウロ市政記念日"
+      ],
+      "photos": []
     },
     {
+      "slug": "manutencao-passaporte",
       "date": "2026-12-09",
       "title": "旅券オンライン申請と電子戸籍パスの一時停止",
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_12_09_ryoken_maintenance_00001.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_12_09_ryoken_maintenance_00001.html",
+      "lead": "定期メンテナンスのため、1月に2回、旅券のオンライン申請が止まります。",
+      "body": [
+        "1月8日（金）と15日（金）は終日、窓口で電子戸籍パスによる確認もできません。お急ぎの方は紙の戸籍謄本をお持ちください。",
+        "時刻は現地時間です。"
+      ],
+      "list": [
+        "1月8日（金）午前6時〜10日（日）正午",
+        "1月15日（金）午前6時〜17日（日）正午"
+      ],
+      "photos": [],
+      "links": [
+        {"title": "旅券の必要書類を調べる", "href": "/passaporte"}
+      ]
     },
     {
+      "slug": "discover-japan-flavors",
       "date": "2026-11-30",
       "title": "地域特産品イベント「Discover Japan Flavors」の開催",
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_30_cga_discover_japan_flavors.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_30_cga_discover_japan_flavors.html",
+      "lead": "日本各地の味が、総領事公邸に集まりました。",
+      "body": [
+        "11月30日の催しでは、厳選された特産品の紹介と試食が行われました。日本産食品の魅力を伝え、ブラジルでの販路を広げることが目的です。",
+        "全国商工会連合会との共催です。"
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134249.png", "caption": "会場を飾った果物の彫刻"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134247.png", "caption": "総領事公邸での試食会"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101134248.png", "caption": "日本各地の特産品"}
+      ]
     },
     {
+      "slug": "tupa-bastos",
       "date": "2026-11-18",
       "title": "ツパン市・バストス市での領事出張サービス",
-      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_18_shucchou_service_tupa_bastos.html"
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_18_shucchou_service_tupa_bastos.html",
+      "lead": "総領事館から遠い地域にお住まいの方のため、担当官がツパン市とバストス市を訪れました。",
+      "body": [
+        "10月29日と30日、両市の日系団体の会場で、戸籍の届出を受け付け、さまざまな相談に応じました。",
+        "出張サービスは年に数回行っています。お近くで開かれる際はぜひご利用ください。"
+      ],
+      "photos": [
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101121434.jpg", "caption": "出張サービスの様子"},
+        {"src": "https://www.sp.br.emb-japan.go.jp/files/101121435.jpg", "caption": "戸籍の相談"}
+      ],
+      "links": [
+        {"title": "戸籍・届出の必要書類を見る", "href": "/registros"}
+      ]
+    },
+    {
+      "slug": "comenda-outono",
+      "date": "2026-11-03",
+      "title": "令和8年秋の叙勲",
+      "href": "https://www.sp.br.emb-japan.go.jp/itpr_ja/jnot_11_3_reiwa_8_divulgacao_condecorado_sp_comenda.html",
+      "lead": "総領事館に30年以上勤めた武部清美エリーナ氏が、瑞宝双光章を受章しました。",
+      "body": [
+        "日本政府が11月3日に秋の叙勲を発表しました。武部氏は平成元年に採用され、翌年から令和4年の退職まで総領事秘書を務めました。",
+        "ブラジル石川県人会でも会長などを歴任し、2024年の能登半島地震では義援金の呼びかけや慈善コンサートの開催に力を尽くしました。"
+      ],
+      "photos": []
     }
   ],
   "sites": [

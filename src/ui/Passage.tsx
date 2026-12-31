@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { flushSync } from 'react-dom'
-import { loadDb } from '../lib/data'
+import { allNews, loadDb, peekDb, storyHref } from '../lib/data'
 import { pageTitle } from '../lib/meta'
 import { getPlace, onNavigate, parse, places, setPlace } from '../lib/router'
 import { ScrollTrigger, gsap, jumpTo, pauseScroll, scrollTo } from '../lib/motion'
@@ -11,7 +11,7 @@ const STRIPS = 5
 /** Changing language has its own cloth: the sun on white, or Brazil (伯) in its green and yellow. */
 const flags = { ja: { color: '#ffffff', ink: '#c62f2c', kanji: '日' }, pt: { color: '#2b6353', ink: '#f4bf2f', kanji: '伯' } }
 
-const setTitle = () => { const { path, lang } = getPlace(); document.title = pageTitle(path, lang) }
+const setTitle = () => { const { path, lang } = getPlace(); const db = peekDb(lang); document.title = pageTitle(path, lang, db && allNews(db).find((n) => n.slug && storyHref(n) === path)?.title) }
 
 /** Section being read, so that changing language keeps the reader's place. */
 const reading = () => {

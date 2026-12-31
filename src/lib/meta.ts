@@ -25,5 +25,9 @@ export const pages: Record<string, { share: string } & Record<Lang, Text>> = {
   '/cultura': { share: 'cultura',
     pt: { title: 'Cultura e comunidade', description: 'Materiais japoneses para escolas e apoio a projetos comunitários. Conceito não oficial.' },
     ja: { title: '文化と地域', description: '学校向け教材の貸出しと草の根協力のご案内。非公式のデザイン案です。' } },
+  '/noticias': { share: 'noticias',
+    pt: { title: 'Notícias', description: 'Encontros, eventos e comunicados do consulado, resumidos. Conceito não oficial.' },
+    ja: { title: '新着情報', description: '総領事館の活動とお知らせの要約。非公式のデザイン案です。' } },
 }
-export const pageTitle = (path: string, lang: Lang) => [pages[path][lang].title, site[lang]].filter(Boolean).join(' | ')
+/** News pages take their title from the data. */
+export const pageTitle = (path: string, lang: Lang, title = pages[path]?.[lang].title) => [title, site[lang]].filter(Boolean).join(' | ')

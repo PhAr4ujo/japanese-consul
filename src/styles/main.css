@@ -190,7 +190,8 @@ main, .footer { position: relative; z-index: 1; }
 .bulletins h3 { font-size: 1.7rem; margin-bottom: .8rem; }
 .bulletins li { display: grid; grid-template-columns: 5.6rem 1fr; padding-block: .65rem; line-height: 1.4; }
 .bulletins time { color: var(--ink-soft); }
-.bulletins a { text-decoration-color: #a9bdd6; }
+.bulletins li a { text-decoration-color: #a9bdd6; }
+.bulletins .btn { margin-top: 1rem; }
 .roller { display: none; }
 .emaki[data-pinned='true'] { --sheet: min(100svh - 8.5rem, 820px); height: 100svh; padding-block: 4.25rem 0; display: grid; align-items: center; overflow: hidden; }
 .emaki[data-pinned='true'] .emaki-window { height: var(--sheet); min-width: 0; overflow: visible; }

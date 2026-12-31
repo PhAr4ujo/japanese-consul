@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import type { Lang } from './meta'
+import { stories } from './stories'
 
 export type { Lang }
 export type Place = { kanji: string; color: string; angle: number; zoom: number; lift: number }
@@ -12,6 +13,8 @@ export const places: Record<string, Place> = {
   '/registros': { kanji: '家', color: '#2b6353', angle: Math.PI - 0.24, zoom: 1.75, lift: 0.12 },
   '/bolsas': { kanji: '学', color: '#f4bf2f', angle: Math.PI + 0.17, zoom: 1.45, lift: 0.12 },
   '/cultura': { kanji: '縁', color: '#f3b3c0', angle: -0.3, zoom: 1.75, lift: 0.12 },
+  '/noticias': { kanji: '便', color: '#2a62a6', angle: 0.02, zoom: 1.1, lift: 0.12 },
+  ...Object.fromEntries(Object.entries(stories).map(([slug, place]) => [`/noticias/${slug}`, place])),
 }
 
 /** Japanese lives under /ja with the same paths; Portuguese has no prefix. */
