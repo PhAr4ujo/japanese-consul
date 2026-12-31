@@ -25,6 +25,15 @@ Estudo de design **não oficial**, sem vínculo com o Governo do Japão.
 - Títulos e descrições de cada página: `src/lib/meta.ts`. Imagens de compartilhamento (1200 x 630): `public/share/`.
 - Mantenha o aviso de conceito não oficial e o `noindex`.
 
+### Cloudflare Workers
+
+Configuração em `wrangler.jsonc` (somente arquivos estáticos). No painel, em Workers & Pages, conecte o repositório com:
+
+- Nome do projeto: `conceito-japao-sp` (igual ao `name` de `wrangler.jsonc`)
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Build variable `SITE_URL`: o endereço final, com `https://`
+
 ## Fontes
 
 `src/fonts/` tem só os caracteres japoneses usados no site. Textos novos funcionam sem fazer nada; depois de mudanças grandes, rode `scripts/merge-fonts.py` (instruções no arquivo) para manter o carregamento rápido.

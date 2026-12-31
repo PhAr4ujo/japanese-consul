@@ -1,0 +1,7 @@
+{
+  // Must match the project name in the Cloudflare dashboard, or the build fails.
+  "name": "conceito-japao-sp",
+  "compatibility_date": "2026-12-30",
+  // Only files, no server code.
+  "assets": { "directory": "./dist", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
+}
