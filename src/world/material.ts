@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { lite } from './preload'
 
 export const shared = {
   uTime: { value: 0 },
@@ -112,7 +113,7 @@ export function paper(params: THREE.MeshLambertMaterialParameters = {}, uCurl?: 
         ${common}
         varying float vGlow, vH; varying vec4 vSoft;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        diffuseColor.rgb *= .94 + .1 * vnoise(vObj * vec3(26., 9., 26.));
+        ${leaves && lite ? '' : 'diffuseColor.rgb *= .94 + .1 * vnoise(vObj * vec3(26., 9., 26.));'}
         // Bokashi: colour deepens towards the ground, as a printer wipes the block.
         diffuseColor.rgb *= mix(vec3(.62, .66, .8), vec3(1.), smoothstep(-.02, ${leaves === 'grass' ? '.05' : '.55'}, vH));`)
       .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
@@ -213,7 +214,7 @@ export function planetMaterial() {
         }
         // Lamps and windows spill warm light on the ground at night.
         float pool = 0.;
-        if (uNight > .01 && d < 1.) for (int i = 0; i < 17; i++) { vec2 q = vec2(a - lamps[i].x, b - lamps[i].y); q.x = atan(sin(q.x), cos(q.x)); pool += exp(-dot(q, q) / (lamps[i].z * lamps[i].z) * 2.2); }
+        if (uNight > .01 && d < 1.) for (int i = dSP < dJP ? 0 : 5; i < (dSP < dJP ? 5 : 17); i++) { vec2 q = vec2(a - lamps[i].x, b - lamps[i].y); q.x = atan(sin(q.x), cos(q.x)); pool += exp(-dot(q, q) / (lamps[i].z * lamps[i].z) * 2.2); }
         // A stream runs from the foot of Fuji, under the red bridge, to the sea.
         float aJP = atan(sin(a - 3.14159265), cos(a - 3.14159265)), bed = abs(aJP + .1 - .05 * sin((b - .24) * 12.));
         float wide = .012 + .03 * smoothstep(.05, .5, b), flow = step(dJP, 1.) * smoothstep(.07, .1, b);

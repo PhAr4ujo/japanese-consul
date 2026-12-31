@@ -1,9 +1,9 @@
-import { use, useEffect, useMemo, useRef } from 'react'
+import { use, useCallback, useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Bloom, EffectComposer } from '@react-three/postprocessing'
 import type { BloomEffect } from 'postprocessing'
-import { R, SEA, SOUTH, place, rng } from './kit'
+import { JP, R, SEA, SOUTH, SP, place, rng } from './kit'
 import { Petals } from './flight'
 import { Hanabi, flash } from './hanabi'
 import { Smoke, Spray, Strollers, Traffic, Train } from './sea'
@@ -41,7 +41,7 @@ function Director() {
   const tick = useRef(0)
   const before = useRef(world.angle)
   const placed = useRef(false)
-  const odd = useRef(false)
+  const beat = useRef(0)
   const zoom = useRef(world.zoom)
   const lift = useRef(world.viewLift)
 
@@ -74,9 +74,9 @@ function Director() {
     sun.current.intensity = sky.sun
     fill.current.color.copy(sky.mid).lerp(WHITE, 0.35)
     fill.current.groundColor.copy(sky.low).multiplyScalar(0.6)
-    // Shadows are the heaviest pass: every other frame is enough unless the planet turns or unfolds.
-    odd.current = !odd.current
-    if (odd.current || Math.abs(world.speed) > 0.02 || world.unfold < 1) gl.shadowMap.needsUpdate = true
+    // Shadows are the heaviest pass: at rest, every other frame is enough, and every fourth on phones.
+    beat.current = (beat.current + 1) % (lite ? 4 : 2)
+    if (!beat.current || Math.abs(world.speed) > 0.02 || world.unfold < 1) gl.shadowMap.needsUpdate = true
     shared.uAngle.value = world.angle
     shared.uUnfold.value = world.unfold
     shared.uStill.value = reducedMotion ? 1 : 0
@@ -122,7 +122,7 @@ function Director() {
     <>
       <hemisphereLight ref={fill} />
       <directionalLight
-        ref={sun} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0006} shadow-normalBias={0.03}
+        ref={sun} castShadow shadow-mapSize={lite ? [1024, 1024] : [2048, 2048]} shadow-bias={-0.0006} shadow-normalBias={0.03}
         shadow-camera-left={-17} shadow-camera-right={17} shadow-camera-top={14} shadow-camera-bottom={-14}
         shadow-camera-near={1} shadow-camera-far={50}
       />
@@ -133,7 +133,7 @@ function Director() {
 /** Printed sky with a woodblock gradient (bokashi), stars, a red sun and a pale moon. */
 function Sky() {
   const mat = useMemo(() => new THREE.ShaderMaterial({
-    depthWrite: false, depthTest: false,
+    depthWrite: false,
     uniforms: {
       uTop: { value: sky.top }, uMid: { value: sky.mid }, uLow: { value: sky.low },
       uNight: shared.uNight, uTime: shared.uTime, uAspect: { value: 1 }, uSpin: { value: 0 }, uHorizon: { value: 0.4 }, uShade: { value: isDark(world.hour) ? 1 : 0 },
@@ -184,7 +184,8 @@ function Sky() {
     if (day > -0.08 && day < 1.08) arc(day, wide ? 0.12 : 0.075, u.uSun.value); else u.uSun.value.set(9, 9, 0.1)
     if (night < 1.05) arc(night, wide ? 0.07 : 0.05, u.uMoon.value); else u.uMoon.value.set(9, 9, 0.05)
   }, -1)
-  return <mesh material={mat} renderOrder={-10} frustumCulled={false}><planeGeometry args={[2, 2]} /></mesh>
+  // Drawn after the solid things, so the pixels they cover are never painted twice.
+  return <mesh material={mat} renderOrder={2} frustumCulled={false}><planeGeometry args={[2, 2]} /></mesh>
 }
 
 const wavePeriod = 7.5
@@ -194,6 +195,8 @@ function Planet() {
   const ship = useRef<THREE.Group>(null!)
   const waves = useRef<THREE.Group>(null!)
   const whale = useRef<THREE.Group>(null!)
+  const sides = useRef<(THREE.Group | null)[]>([])
+  const shown = useRef(0)
   const geo = use(worldGeometry)
   useMemo(() => { shared.uLeaf.value = lite ? 1.3 : 1 }, [])
   const mats = useMemo(() => ({ paper: paper({ side: THREE.DoubleSide }), shadow: shadowOf(), planet: planetMaterial(), tree: paper({ side: THREE.DoubleSide }, undefined, 'tree'), grass: paper({ side: THREE.DoubleSide }, undefined, 'grass'), leafShadow: shadowOf(undefined, true) }), [])
@@ -209,6 +212,9 @@ function Planet() {
   useFrame(() => {
     const t = shared.uTime.value
     group.current.rotation.z = world.angle
+    // The far side is folded flat behind the horizon: skip it. The first frames draw everything once, so nothing has to load mid-journey.
+    shown.current++
+    sides.current.forEach((g, i) => { g!.visible = shown.current < 4 || Math.cos(world.angle - (i ? JP : SP)) > (reducedMotion ? -0.6 : -0.22) })
     // The ship climbs each swell bow first.
     ship.current.rotation.set(Math.sin(t * 0.8) * 0.05, 0, Math.sin(t * 1.1) * 0.1)
     ship.current.position.set(Math.sin(t * 0.35) * 0.35, 0.14 + Math.sin(t * 1.1 - 0.9) * 0.2, 0)
@@ -226,10 +232,15 @@ function Planet() {
   })
   return (
     <group ref={group}>
-      <mesh geometry={geo.ball} material={mats.planet} receiveShadow />
-      {[geo.sp, geo.jp, geo.isles].map((g, i) => <mesh key={i} geometry={g} material={mats.paper} customDepthMaterial={mats.shadow} castShadow receiveShadow />)}
-      {[geo.spBloom, geo.jpBloom, geo.spLeaf, geo.jpLeaf].map((g, i) => <mesh key={i} geometry={g} material={mats.tree} customDepthMaterial={mats.leafShadow} castShadow receiveShadow frustumCulled={false} />)}
-      {[geo.spBlade, geo.jpBlade].map((g, i) => <mesh key={i} geometry={g} material={mats.grass} receiveShadow frustumCulled={false} />)}
+      <mesh geometry={geo.ball} material={mats.planet} renderOrder={1} receiveShadow />
+      <mesh geometry={geo.isles} material={mats.paper} customDepthMaterial={mats.shadow} castShadow receiveShadow />
+      {[[geo.sp, geo.spBloom, geo.spLeaf, geo.spBlade], [geo.jp, geo.jpBloom, geo.jpLeaf, geo.jpBlade]].map(([land, bloom, leaf, blade], i) => (
+        <group key={i} ref={(g) => { sides.current[i] = g }}>
+          <mesh geometry={land} material={mats.paper} customDepthMaterial={mats.shadow} castShadow receiveShadow />
+          {[bloom, leaf].map((g, j) => <mesh key={j} geometry={g} material={mats.tree} customDepthMaterial={mats.leafShadow} castShadow receiveShadow frustumCulled={false} />)}
+          <mesh geometry={blade} material={mats.grass} receiveShadow frustumCulled={false} />
+        </group>
+      ))}
       <Traffic cars={[geo.auto, geo.bus, geo.taxi]} material={mats.paper} />
       <Strollers people={[geo.folk0, geo.folk1, geo.folk2, geo.folk3, geo.folk4]} material={mats.paper} />
       <group matrix={at.ship} matrixAutoUpdate={false}>
@@ -366,7 +377,7 @@ async function prepare(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THRE
 export function Scene({ go, onPrepared, onReady }: { go: boolean; onPrepared: () => void; onReady: () => void }) {
   const { gl, scene, camera } = useThree()
   useEffect(() => { let on = true; prepare(gl, scene, camera).then(() => on && onPrepared()); return () => { on = false } }, [gl, scene, camera, onPrepared])
-  const bloom = useRef<BloomEffect>(null!)
+  const bloom = useRef<BloomEffect>(null)
   const ink = useMemo(() => new Ink(), [])
   const small = useThree((s) => Math.min(s.size.width, s.size.height) < 600)
   // The first frames can stall while the graphics card prepares the scene. Wait for a few smooth ones, so nobody misses the opening.
@@ -383,6 +394,13 @@ export function Scene({ go, onPrepared, onReady }: { go: boolean; onPrepared: ()
     id = requestAnimationFrame(step)
     return () => cancelAnimationFrame(id)
   }, [go, onReady])
+  // The glow costs a dozen passes. By day it adds nothing, so its passes are skipped.
+  const glow = useCallback((e: BloomEffect | null) => {
+    bloom.current = e
+    if (!e) return
+    const update = e.update.bind(e)
+    e.update = (...args) => { if (e.intensity > 0.004) update(...args) }
+  }, [])
   useFrame(() => { if (bloom.current) bloom.current.intensity = sky.night * 0.75 })
   return (
     <>
@@ -394,9 +412,9 @@ export function Scene({ go, onPrepared, onReady }: { go: boolean; onPrepared: ()
       <Cranes />
       <Petals count={small ? 130 : 300} />
       <Hanabi />
-      <EffectComposer multisampling={4}>
+      <EffectComposer multisampling={lite ? 2 : 4}>
         <primitive object={ink} />
-        <Bloom ref={bloom} mipmapBlur luminanceThreshold={0.72} luminanceSmoothing={0.2} intensity={0} radius={0.6} />
+        <Bloom ref={glow} mipmapBlur levels={lite ? 5 : 8} luminanceThreshold={0.72} luminanceSmoothing={0.2} intensity={0} radius={0.6} />
       </EffectComposer>
     </>
   )
