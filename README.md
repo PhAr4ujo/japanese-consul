@@ -29,7 +29,7 @@ Estudo de design **não oficial**, sem vínculo com o Governo do Japão.
 
 Configuração em `wrangler.jsonc` (somente arquivos estáticos). No painel, em Workers & Pages, conecte o repositório com:
 
-- Nome do projeto: `conceito-japao-sp` (igual ao `name` de `wrangler.jsonc`)
+- Nome do projeto: `japanese-consul` (igual ao `name` de `wrangler.jsonc`)
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
 - Build variable `SITE_URL`: o endereço final, com `https://`
