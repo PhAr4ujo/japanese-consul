@@ -11,7 +11,7 @@ export function writePages(out: string, site = '') {
   const url = (path: string, lang: Lang) => `${site}${lang === 'ja' ? '/ja' : ''}${path === '/' ? '/' : `${path}/`}`
   const html = (path: string, lang: Lang) => {
     const title = esc(pageTitle(path, lang)), description = esc(pages[path][lang].description)
-    const image = `${site}/share/${lang}-${pages[path].share}.jpg`
+    const image = `${site}/share/${lang}-${pages[path].share}.jpg?v=2` // raise v when the pictures change: apps keep old ones by address
     const head = [
       ...(lang === 'pt' ? preload : []),
       `<meta property="og:type" content="website">`, `<meta property="og:locale" content="${lang === 'ja' ? 'ja_JP' : 'pt_BR'}">`,
